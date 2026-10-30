@@ -39,9 +39,12 @@ enum ItemActions {
         let existing = try await items.whereField("nameLower", isEqualTo: ItemRules.normalizedName(name))
             .whereField("isBought", isEqualTo: false).limit(to: 1).getDocuments()
         guard existing.isEmpty else { return }
-        let catalog = try? await Firestore.firestore().collection("households/\(householdId)/catalog")
-            .whereField("name", isEqualTo: name.capitalized).limit(to: 1).getDocuments()
-        let tile = catalog?.documents.first
+        // Catalog ids are slugs of the name (functions/src/catalogSeed.ts), custom tiles "custom-<slug>".
+        let catalog = Firestore.firestore().collection("households/\(householdId)/catalog")
+        var tile: DocumentSnapshot?
+        for id in [ItemRules.slug(name), "custom-" + ItemRules.slug(name)] {
+            if let doc = try? await catalog.document(id).getDocument(), doc.exists { tile = doc; break }
+        }
         var data: [String: Any] = [
             "name": name,
             "nameLower": ItemRules.normalizedName(name),

@@ -195,8 +195,7 @@ final class HouseholdStore {
 
     /// Creates a custom tile for a typed item that isn't in the catalog (US-24).
     func addCustomCatalogItem(name: String, emoji: String, categoryId: String) -> CatalogItem {
-        let id = "custom-" + ItemRules.normalizedName(name)
-            .components(separatedBy: CharacterSet.alphanumerics.inverted).filter { !$0.isEmpty }.joined(separator: "-")
+        let id = "custom-" + ItemRules.slug(name)
         let item = CatalogItem(id: id, name: name, emoji: emoji, categoryId: categoryId,
                                purchaseCount: 0, hidden: false, custom: true)
         root.collection("catalog").document(id).setData([

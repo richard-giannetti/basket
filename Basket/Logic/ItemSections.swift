@@ -48,6 +48,15 @@ enum ItemRules {
         name.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
     }
 
+    /// Same rule as `slug` in functions/src/catalogSeed.ts: "Jamón serrano" → "jamon-serrano".
+    static func slug(_ name: String) -> String {
+        name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
+            .lowercased()
+            .components(separatedBy: CharacterSet.lowercaseLetters.union(.decimalDigits).inverted)
+            .filter { !$0.isEmpty }
+            .joined(separator: "-")
+    }
+
     /// US-5: same name (case-insensitive) already waiting to be bought.
     static func isDuplicate(_ name: String, in items: [Item]) -> Bool {
         let key = normalizedName(name)

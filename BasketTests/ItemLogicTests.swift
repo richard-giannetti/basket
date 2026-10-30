@@ -71,6 +71,13 @@ struct ItemLogicTests {
         #expect(RestockSchedule.dueItems(items, now: now).map(\.name) == ["Due"])
     }
 
+    @Test func slugMatchesServerCatalogIds() {
+        #expect(ItemRules.slug("Jamón serrano") == "jamon-serrano")
+        #expect(ItemRules.slug("olive oil") == "olive-oil")
+        #expect(ItemRules.slug("Kids' yogurts") == "kids-yogurts")
+        #expect(ItemRules.slug("Washing-up liquid") == "washing-up-liquid")
+    }
+
     @Test func suggestsEmoji() {
         #expect(EmojiSuggester.suggest(for: "Goat cheese") == "🧀")
         #expect(EmojiSuggester.suggest(for: "Zzz") == "🛒")
