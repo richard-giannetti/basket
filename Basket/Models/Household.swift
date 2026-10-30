@@ -7,8 +7,11 @@ struct Household: Codable, Equatable, Sendable, Identifiable {
     var ownerId: String
     var memberIds: [String]
     var memberNames: [String: String]?
+    var catalogVersion: Int?
 
     static let maxMembers = 2
+    /// Matches CATALOG_VERSION in functions/src/catalogSeed.ts.
+    static let currentCatalogVersion = 1
 
     var isFull: Bool { memberIds.count >= Self.maxMembers }
 
@@ -22,6 +25,6 @@ struct Household: Codable, Equatable, Sendable, Identifiable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case name, ownerId, memberIds, memberNames
+        case name, ownerId, memberIds, memberNames, catalogVersion
     }
 }

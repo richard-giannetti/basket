@@ -21,6 +21,13 @@ enum HouseholdService {
         return try await callable.call(Empty())
     }
 
+    private struct EnsureResponse: Decodable, Sendable { let added: Int }
+
+    static func ensureCatalog() async throws {
+        let callable: Callable<Empty, EnsureResponse> = functions.httpsCallable("ensureCatalog")
+        _ = try await callable.call(Empty())
+    }
+
     @discardableResult
     static func join(code: String) async throws -> String {
         let callable: Callable<JoinRequest, HouseholdResponse> = functions.httpsCallable("joinHousehold")

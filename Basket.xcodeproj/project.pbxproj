@@ -7,15 +7,24 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0069FD96854EED2EA5516D56 /* EmojiSuggester.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7A278EEBB50B506D3EBAD67 /* EmojiSuggester.swift */; };
 		0E3531F8C591490FF4FC9389 /* HouseholdService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 031F124C4B37C8B3DCF8675C /* HouseholdService.swift */; };
+		0E3DAAEFF430FAC47A36C0B7 /* HouseholdStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3CDE41AB373D609CBCE3A0B /* HouseholdStore.swift */; };
 		1162B66AB48CBEDF1358F131 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F36A0567B8E085B4466E82D9 /* Localizable.xcstrings */; };
+		178AC3DB39A242B0708AA9C5 /* ListDetailModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62133E5071C2C23223919BC8 /* ListDetailModel.swift */; };
+		1BE03B42941E2EB79660640A /* ItemLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8A274D60B7C926669A57D3 /* ItemLogicTests.swift */; };
 		1D1FFE2B4B087DA32DF84E0B /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B903C85E78B487C67B90878 /* SignInView.swift */; };
 		225E4D4C8DAB90C7A1700585 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754AD73019C362AC54E4BD5C /* AppConfig.swift */; };
 		298D17C94BCE9E4DAE411E67 /* AppConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F260B846CBB08FE3B257D0F1 /* AppConfigTests.swift */; };
+		2CEDB15551F7A107A48A9766 /* RestockSchedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F37DFDF36E19D5908E8C11E /* RestockSchedule.swift */; };
+		30ADB3D52B2112C1BEC7F4B4 /* ItemSections.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6AA164544CFF8A48C5B52E4 /* ItemSections.swift */; };
+		3560E17C6F214DFBC2B1BE24 /* FirestoreDecoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010F1748982C3559F0B3E9F7 /* FirestoreDecoding.swift */; };
 		39CE05DD7CBCD7CCED6CBD7E /* FirebaseBootstrap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FCD05B989CE475B04790087 /* FirebaseBootstrap.swift */; };
 		45861838DFE18DCB2A7CEB32 /* DisplayNameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFE90233B15059C0F6AE8778 /* DisplayNameView.swift */; };
 		4AF66BDE3598BEF128ABE1FB /* AppUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C06F1C7CA4790A2263C6C1 /* AppUser.swift */; };
 		5927C52EBBF3BE0830808DFC /* BasketApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 515A0C89390AA75E3240A227 /* BasketApp.swift */; };
+		5D421078CEC7FFCBE74B009A /* ShoppingList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6008F19A89C42754145090E5 /* ShoppingList.swift */; };
+		6D2075688A5E65063940E2F6 /* ListStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE758B0798F31EB81A05DB24 /* ListStyle.swift */; };
 		6FF3FF5FC207A580561FF430 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89234BDEE38B4779715EE160 /* RootView.swift */; };
 		71EACCF8502783FB3524169C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9EB8A78DC26B6D765B0C05 /* HomeView.swift */; };
 		770F48BE5D1FFC043043F85C /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 57B9FBA541EED450A26F04E1 /* FirebaseMessaging */; };
@@ -31,8 +40,10 @@
 		C107CEB8C2C290074E409DFD /* InviteCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 866EDA199B8B1E5E1767F08E /* InviteCode.swift */; };
 		C2876C8739E2DE6A113270EA /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = 47621D9601C52914332A6AE2 /* FirebaseFunctions */; };
 		CBA8B719AC106BF2A2E06DF3 /* JoinHouseholdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B37063CD66B3023722E253BF /* JoinHouseholdView.swift */; };
+		CF448B10B1813881452090DF /* Catalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ADE0DF954B736F1B5C6855C /* Catalog.swift */; };
 		D142360CC901D6B26051DBF8 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB1A82444E199BAB74E029A8 /* SettingsView.swift */; };
 		D3556E7E8293D00BCB278E39 /* AppSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3685D399D8F6EF795609ED84 /* AppSession.swift */; };
+		D3AAB798FAFA58AD30048A9B /* Item.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FDBB362B31F01C6D36BD3A2 /* Item.swift */; };
 		D81527E8BCCE15367033CDC8 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BD4E7E3E29EBBD34489CB14 /* Theme.swift */; };
 		E43407FBC5BF24075BB2956E /* AppleSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = C25158006CE1DD7AB534249F /* AppleSignIn.swift */; };
 /* End PBXBuildFile section */
@@ -48,6 +59,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		010F1748982C3559F0B3E9F7 /* FirestoreDecoding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirestoreDecoding.swift; sourceTree = "<group>"; };
 		031F124C4B37C8B3DCF8675C /* HouseholdService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdService.swift; sourceTree = "<group>"; };
 		10F72FD728DF7EF5B18C175B /* InviteCodeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteCodeTests.swift; sourceTree = "<group>"; };
 		1BD4E7E3E29EBBD34489CB14 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -55,6 +67,7 @@
 		2580347F226AAFC76C17E7AF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		27722ABAEAC887DD27D16D9A /* Basket.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Basket.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2BDA5BD29B948240BD9E1992 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		2F37DFDF36E19D5908E8C11E /* RestockSchedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestockSchedule.swift; sourceTree = "<group>"; };
 		33BE1367574EC3E544496138 /* Basket.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Basket.entitlements; sourceTree = "<group>"; };
 		35A20C9201E5B03313E24D77 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3685D399D8F6EF795609ED84 /* AppSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSession.swift; sourceTree = "<group>"; };
@@ -64,6 +77,10 @@
 		515A0C89390AA75E3240A227 /* BasketApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasketApp.swift; sourceTree = "<group>"; };
 		53C06F1C7CA4790A2263C6C1 /* AppUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUser.swift; sourceTree = "<group>"; };
 		5A9EB8A78DC26B6D765B0C05 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		6008F19A89C42754145090E5 /* ShoppingList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingList.swift; sourceTree = "<group>"; };
+		62133E5071C2C23223919BC8 /* ListDetailModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListDetailModel.swift; sourceTree = "<group>"; };
+		6ADE0DF954B736F1B5C6855C /* Catalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Catalog.swift; sourceTree = "<group>"; };
+		6FDBB362B31F01C6D36BD3A2 /* Item.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Item.swift; sourceTree = "<group>"; };
 		754AD73019C362AC54E4BD5C /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
 		8093BAA0FFE20216A0405983 /* HouseholdSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdSetupView.swift; sourceTree = "<group>"; };
 		866EDA199B8B1E5E1767F08E /* InviteCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteCode.swift; sourceTree = "<group>"; };
@@ -71,11 +88,16 @@
 		92E483CDBDD7AA47EF3D4353 /* Household.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Household.swift; sourceTree = "<group>"; };
 		B37063CD66B3023722E253BF /* JoinHouseholdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinHouseholdView.swift; sourceTree = "<group>"; };
 		B57D035D73490070292F59D2 /* AppSessionStageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSessionStageTests.swift; sourceTree = "<group>"; };
+		BE758B0798F31EB81A05DB24 /* ListStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListStyle.swift; sourceTree = "<group>"; };
 		C25158006CE1DD7AB534249F /* AppleSignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignIn.swift; sourceTree = "<group>"; };
+		C3CDE41AB373D609CBCE3A0B /* HouseholdStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HouseholdStore.swift; sourceTree = "<group>"; };
+		CE8A274D60B7C926669A57D3 /* ItemLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemLogicTests.swift; sourceTree = "<group>"; };
 		DB1A82444E199BAB74E029A8 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DFE90233B15059C0F6AE8778 /* DisplayNameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayNameView.swift; sourceTree = "<group>"; };
 		F260B846CBB08FE3B257D0F1 /* AppConfigTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfigTests.swift; sourceTree = "<group>"; };
 		F36A0567B8E085B4466E82D9 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F6AA164544CFF8A48C5B52E4 /* ItemSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemSections.swift; sourceTree = "<group>"; };
+		F7A278EEBB50B506D3EBAD67 /* EmojiSuggester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiSuggester.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +121,7 @@
 				F260B846CBB08FE3B257D0F1 /* AppConfigTests.swift */,
 				B57D035D73490070292F59D2 /* AppSessionStageTests.swift */,
 				10F72FD728DF7EF5B18C175B /* InviteCodeTests.swift */,
+				CE8A274D60B7C926669A57D3 /* ItemLogicTests.swift */,
 			);
 			path = BasketTests;
 			sourceTree = "<group>";
@@ -116,7 +139,10 @@
 			children = (
 				C25158006CE1DD7AB534249F /* AppleSignIn.swift */,
 				3685D399D8F6EF795609ED84 /* AppSession.swift */,
+				010F1748982C3559F0B3E9F7 /* FirestoreDecoding.swift */,
 				031F124C4B37C8B3DCF8675C /* HouseholdService.swift */,
+				C3CDE41AB373D609CBCE3A0B /* HouseholdStore.swift */,
+				62133E5071C2C23223919BC8 /* ListDetailModel.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -193,8 +219,11 @@
 			isa = PBXGroup;
 			children = (
 				53C06F1C7CA4790A2263C6C1 /* AppUser.swift */,
+				6ADE0DF954B736F1B5C6855C /* Catalog.swift */,
 				92E483CDBDD7AA47EF3D4353 /* Household.swift */,
 				866EDA199B8B1E5E1767F08E /* InviteCode.swift */,
+				6FDBB362B31F01C6D36BD3A2 /* Item.swift */,
+				6008F19A89C42754145090E5 /* ShoppingList.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -206,6 +235,17 @@
 				89234BDEE38B4779715EE160 /* RootView.swift */,
 			);
 			path = Home;
+			sourceTree = "<group>";
+		};
+		BADE6E2ED902803C0074EE88 /* Logic */ = {
+			isa = PBXGroup;
+			children = (
+				F7A278EEBB50B506D3EBAD67 /* EmojiSuggester.swift */,
+				F6AA164544CFF8A48C5B52E4 /* ItemSections.swift */,
+				BE758B0798F31EB81A05DB24 /* ListStyle.swift */,
+				2F37DFDF36E19D5908E8C11E /* RestockSchedule.swift */,
+			);
+			path = Logic;
 			sourceTree = "<group>";
 		};
 		F4F9A829DB84BCDCF031B441 /* Onboarding */ = {
@@ -223,6 +263,7 @@
 				8FE0982EBE53596B9C8F46FC /* App */,
 				8EEBED46C4ED7917A492CCC6 /* DesignSystem */,
 				A7D43EB7873FB9C2F198C502 /* Features */,
+				BADE6E2ED902803C0074EE88 /* Logic */,
 				B3398E8308FFA964192D21AD /* Models */,
 				9A75A64C9AB26C5C3DC7CC93 /* Resources */,
 				59A1231333A0C0B834D3402F /* Services */,
@@ -337,6 +378,7 @@
 				298D17C94BCE9E4DAE411E67 /* AppConfigTests.swift in Sources */,
 				8F2F1BEEF844A6F74BBE7E50 /* AppSessionStageTests.swift in Sources */,
 				8B6FA65823B82BA2523FD572 /* InviteCodeTests.swift in Sources */,
+				1BE03B42941E2EB79660640A /* ItemLogicTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -349,18 +391,28 @@
 				4AF66BDE3598BEF128ABE1FB /* AppUser.swift in Sources */,
 				E43407FBC5BF24075BB2956E /* AppleSignIn.swift in Sources */,
 				5927C52EBBF3BE0830808DFC /* BasketApp.swift in Sources */,
+				CF448B10B1813881452090DF /* Catalog.swift in Sources */,
 				899EC6600F4D2C7D89A16EA7 /* Components.swift in Sources */,
 				45861838DFE18DCB2A7CEB32 /* DisplayNameView.swift in Sources */,
+				0069FD96854EED2EA5516D56 /* EmojiSuggester.swift in Sources */,
 				39CE05DD7CBCD7CCED6CBD7E /* FirebaseBootstrap.swift in Sources */,
+				3560E17C6F214DFBC2B1BE24 /* FirestoreDecoding.swift in Sources */,
 				71EACCF8502783FB3524169C /* HomeView.swift in Sources */,
 				BCF9BF4E89BDD9BFAB9ABD7C /* Household.swift in Sources */,
 				0E3531F8C591490FF4FC9389 /* HouseholdService.swift in Sources */,
 				9860DB73815D985A9E76722E /* HouseholdSetupView.swift in Sources */,
+				0E3DAAEFF430FAC47A36C0B7 /* HouseholdStore.swift in Sources */,
 				9330E34E63005F2E79238F17 /* InviteCard.swift in Sources */,
 				C107CEB8C2C290074E409DFD /* InviteCode.swift in Sources */,
+				D3AAB798FAFA58AD30048A9B /* Item.swift in Sources */,
+				30ADB3D52B2112C1BEC7F4B4 /* ItemSections.swift in Sources */,
 				CBA8B719AC106BF2A2E06DF3 /* JoinHouseholdView.swift in Sources */,
+				178AC3DB39A242B0708AA9C5 /* ListDetailModel.swift in Sources */,
+				6D2075688A5E65063940E2F6 /* ListStyle.swift in Sources */,
+				2CEDB15551F7A107A48A9766 /* RestockSchedule.swift in Sources */,
 				6FF3FF5FC207A580561FF430 /* RootView.swift in Sources */,
 				D142360CC901D6B26051DBF8 /* SettingsView.swift in Sources */,
+				5D421078CEC7FFCBE74B009A /* ShoppingList.swift in Sources */,
 				1D1FFE2B4B087DA32DF84E0B /* SignInView.swift in Sources */,
 				D81527E8BCCE15367033CDC8 /* Theme.swift in Sources */,
 			);
