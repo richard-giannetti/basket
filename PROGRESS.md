@@ -23,13 +23,11 @@ the Phase 2 checklist and say "works". Testing stays in the simulator for now (h
 ## Waiting on Richard
 
 1. Run the Phase 2 checklist in the simulator and say "works".
-2. Xcode → Settings → Accounts: refresh so the paid team appears (Xcode still only shows the
-   free Personal Team). Developer account approved 30 Oct 2026.
 
 ## Next steps
 
 1. Tag `phase-2-done`; start Phase 3 (push notifications, actionable notifications, widgets).
-2. Phase 3 needs the real setup: paid Team ID in `project.yml`, real Firebase project (Blaze +
+2. Phase 3 needs the real setup: real Firebase project (Blaze +
    1 € budget alert), `GoogleService-Info.plist`, APNs key uploaded to Firebase, and a real
    iPhone (simulators can't receive real pushes reliably).
 
@@ -48,4 +46,4 @@ the Phase 2 checklist and say "works". Testing stays in the simulator for now (h
 ## Identifiers
 
 - Bundle ID `com.richardgiannetti.basket` · App Group `group.com.richardgiannetti.basket`
-- Apple Team ID: `L494C2CUKG` (Personal Team, temporary) · Firebase project: not created yet
+- Apple Team ID: `L494C2CUKG` (paid team, confirmed 30 Oct 2026; already in `project.yml`) · Firebase project: not created yet
