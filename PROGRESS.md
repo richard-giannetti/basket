@@ -4,12 +4,17 @@ _Last updated: 30 Oct 2026_
 
 ## Current phase
 
-**Phase 3 — Notifications + widgets:** live on the real project and running on Richard's iPhone.
-Real Sign in with Apple and a real push (test notification) confirmed on the iPhone, 30 Oct 2026.
-**Waiting for Richard** to run the Phase 3 checklist on his iPhone. The two-phone check (partner's
-add/buy notifies the other phone, 20/20) needs the partner's iPhone registered and installed.
+**Phase 4 — Polish + compliance:** built, deployed and installed on Richard's iPhone.
+**Waiting for Richard** to (1) choose the contact email and OK publishing the privacy/help pages,
+(2) run the Phase 4 checklist. Phase 3's two-phone check is still open (needs partner's iPhone).
 
 ## Done
+
+- Phase 4: Delete account (server `deleteAccount` + Settings with clear warning; partner keeps
+  the household and becomes owner, last member deletes everything incl. invites; 3 tests);
+  privacy policy + help pages written in `site/` (Firebase Hosting, not yet published);
+  privacy manifests for app, widget, notification extension; icon dark + tinted variants;
+  large-text fixes (primer sheet scrolls, buttons wrap, list cards stack); VoiceOver check.
 
 - Phase 3 server: `onItemWritten` (adds and false→true buys only; never the actor; add/buy
   toggles; per-list mute; first event sent at once, burst within 60 s → one summary that
@@ -27,8 +32,9 @@ add/buy notifies the other phone, 20/20) needs the partner's iPhone registered a
 
 ## Waiting on Richard
 
-1. Run the Phase 3 checklist on the iPhone.
-2. When convenient: partner's iPhone plugged in once (register UDID, install) for the two-phone test.
+1. Contact email for the privacy/help pages, and OK to publish them at basket-app-57a1b.web.app.
+2. Phase 4 checklist on the iPhone.
+3. When convenient: partner's iPhone plugged in once (register UDID, install) for the two-phone test.
 
 ## Next steps
 
@@ -39,6 +45,8 @@ add/buy notifies the other phone, 20/20) needs the partner's iPhone registered a
 ## Known gaps / decisions
 
 - Long-press notification actions couldn't be driven from automation; Richard tests them by hand.
+- Delete account doesn't yet revoke the Sign in with Apple token (App Store rule 5.1.1(v)); it needs
+  Apple key setup in Firebase → Authentication → Apple. Not required for TestFlight-only v1.
 - Widget writes use Firestore's REST API (the full Firebase SDK is too heavy for widgets); the
   sign-in is shared through a Keychain access group, the list snapshot through the App Group.
 - Not yet: "always restock" toggle; adding/renaming categories; US-28 learned intervals; US-14
