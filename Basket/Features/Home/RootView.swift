@@ -19,7 +19,9 @@ struct RootView: View {
             case .needsHousehold:
                 HouseholdSetupView()
             case .ready:
-                HomeView()
+                if let uid = session.uid, let householdId = session.household?.id {
+                    ListsView(householdId: householdId, uid: uid).id(householdId)
+                }
             }
         }
         .animation(.spring(duration: 0.35, bounce: 0.2), value: session.stage)

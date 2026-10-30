@@ -15,6 +15,13 @@ struct SettingsView: View {
                         LabeledContent("Partner", value: household.partnerId(of: uid)
                             .flatMap(household.name(of:)) ?? String(localized: "Not joined yet"))
                     }
+                    if !household.isFull {
+                        Section {
+                            InviteCard()
+                                .listRowInsets(EdgeInsets())
+                                .listRowBackground(Color.clear)
+                        }
+                    }
                 }
                 Section {
                     Button("Sign out", role: .destructive) { confirmSignOut = true }
