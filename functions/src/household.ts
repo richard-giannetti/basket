@@ -1,3 +1,4 @@
+import { getAuth } from "firebase-admin/auth";
 import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
 import { CATALOG, CATALOG_VERSION, CATEGORIES, DEFAULT_LIST } from "./catalogSeed.js";
@@ -202,4 +203,45 @@ export const ensureCatalog = onCall(async (req) => {
   batch.update(householdRef, { catalogVersion: CATALOG_VERSION });
   await batch.commit();
   return { added };
+});
+
+/**
+ * US-12: removes the caller's user record, membership and sign-in. If they were the last
+ * member, the household (lists, items, catalog) and its invites are deleted too; otherwise
+ * the partner keeps everything and becomes owner.
+ */
+export const deleteAccount = onCall(async (req) => {
+  const uid = requireUid(req);
+  const userRef = db().doc(`users/${uid}`);
+  const householdId = (await userRef.get()).get("householdId") as string | undefined;
+
+  if (householdId) {
+    const householdRef = db().doc(`households/${householdId}`);
+    const lastMember = await db().runTransaction(async (tx) => {
+      const household = await tx.get(householdRef);
+      if (!household.exists) return false;
+      const remaining = ((household.get("memberIds") as string[]) ?? []).filter((m) => m !== uid);
+      if (remaining.length === 0) return true;
+      const ownerId = household.get("ownerId") === uid ? remaining[0] : household.get("ownerId");
+      tx.update(householdRef, {
+        memberIds: remaining,
+        ownerId,
+        [`memberNames.${uid}`]: FieldValue.delete(),
+      });
+      return false;
+    });
+    if (lastMember) {
+      await db().recursiveDelete(householdRef);
+      const invites = await db().collection("invites").where("householdId", "==", householdId).get();
+      await Promise.all(invites.docs.map((d) => d.ref.delete()));
+    }
+  }
+
+  await userRef.delete();
+  try {
+    await getAuth().deleteUser(uid);
+  } catch (err) {
+    if ((err as { code?: string }).code !== "auth/user-not-found") throw err;
+  }
+  return { deleted: true };
 });

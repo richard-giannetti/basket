@@ -256,3 +256,45 @@ describe("onItemWritten trigger (end to end)", () => {
     assert.equal(message.notification.body, "Alice added Eggs");
   });
 });
+
+describe("deleteAccount", () => {
+  it("deletes a lone member's household, invites and user record", async () => {
+    const alice = await person("Alice");
+    const { householdId } = await alice.call<{ householdId: string }>("createHousehold");
+    const { code } = await alice.call<{ code: string }>("createInvite");
+    await alice.call("deleteAccount");
+    assert.equal(await read(`users/${alice.uid}`), undefined);
+    assert.equal(await read(`households/${householdId}`), undefined);
+    assert.equal(await read(`households/${householdId}/catalog/milk`), undefined);
+    assert.equal(await read(`invites/${code}`), undefined);
+  });
+
+  it("leaves the household to the partner, who becomes owner", async () => {
+    const alice = await person("Alice");
+    const bob = await person("Bob");
+    const { householdId } = await alice.call<{ householdId: string }>("createHousehold");
+    const { code } = await alice.call<{ code: string }>("createInvite");
+    await bob.call("joinHousehold", { code });
+    await alice.call("deleteAccount");
+    const h = await read(`households/${householdId}`);
+    assert.deepEqual(h?.memberIds, [bob.uid]);
+    assert.equal(h?.ownerId, bob.uid);
+    assert.deepEqual(h?.memberNames, { [bob.uid]: "Bob" });
+    assert.equal(await read(`users/${alice.uid}`), undefined);
+    assert.ok(await read(`households/${householdId}/catalog/milk`), "lists and catalog stay");
+  });
+
+  it("removes the sign-in account", async () => {
+    const alice = await person("Alice");
+    const accounts = async () => {
+      const res = await fetch(
+        `http://127.0.0.1:${ports.auth}/identitytoolkit.googleapis.com/v1/projects/demo-basket/accounts:batchGet?maxResults=500`,
+        { headers: { Authorization: "Bearer owner" } });
+      const body = (await res.json()) as { users?: { localId: string }[] };
+      return (body.users ?? []).map((u) => u.localId);
+    };
+    assert.ok((await accounts()).includes(alice.uid));
+    await alice.call("deleteAccount");
+    assert.ok(!(await accounts()).includes(alice.uid));
+  });
+});
