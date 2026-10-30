@@ -1,0 +1,86 @@
+name: Basket
+options:
+  bundleIdPrefix: com.richardgiannetti
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  groupSortPosition: top
+
+settings:
+  base:
+    # The one place the app's visible name lives (PRD decision 30 Oct 2026).
+    APP_DISPLAY_NAME: Basket
+    DEVELOPMENT_TEAM: L494C2CUKG
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    exactVersion: 13.1.1
+
+targets:
+  Basket:
+    type: application
+    platform: iOS
+    sources:
+      - path: Basket
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket
+        PRODUCT_NAME: Basket
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    info:
+      path: Basket/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: Background
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseMessaging
+
+  BasketTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BasketTests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: Basket
+
+schemes:
+  Basket:
+    build:
+      targets:
+        Basket: all
+        BasketTests: [test]
+    test:
+      targets:
+        - BasketTests
+    run:
+      config: Debug
+    archive:
+      config: Release
