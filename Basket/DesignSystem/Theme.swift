@@ -6,6 +6,7 @@ enum Theme {
     static let background = Color("Background")
     static let card = Color("Card")
     static let textPrimary = Color("TextPrimary")
+    static let accent = Color("AccentColor")
 
     enum Spacing {
         static let xs: CGFloat = 4
@@ -20,6 +21,19 @@ enum Theme {
         static let card: CGFloat = 20
         static let row: CGFloat = 14
         static let chip: CGFloat = 10
+    }
+
+    /// Navigation bar titles in New York serif, matching the in-screen titles.
+    @MainActor static func applyNavigationBarFonts() {
+        func serif(_ style: UIFont.TextStyle) -> UIFont {
+            let base = UIFont.preferredFont(forTextStyle: style)
+            let descriptor = base.fontDescriptor.withDesign(.serif)?
+                .withSymbolicTraits(.traitBold) ?? base.fontDescriptor
+            return UIFont(descriptor: descriptor, size: 0)
+        }
+        let appearance = UINavigationBar.appearance()
+        appearance.largeTitleTextAttributes = [.font: serif(.largeTitle)]
+        appearance.titleTextAttributes = [.font: serif(.headline)]
     }
 
     /// Serif (New York) for screen titles and list names.

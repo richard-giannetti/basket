@@ -54,7 +54,7 @@ struct HomeView: View {
                     .accessibilityLabel("Settings")
                 }
             }
-            .sheet(isPresented: $showSettings) { SettingsView() }
+            .sheet(isPresented: $showSettings) { SettingsView().tint(Theme.accent) }
         }
     }
 }
@@ -66,12 +66,18 @@ private struct MemberRow: View {
 
     var body: some View {
         HStack(spacing: Theme.Spacing.m) {
-            Text(String(name.prefix(1)).uppercased())
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(width: 44, height: 44)
-                .background(Circle().fill(waiting ? AnyShapeStyle(.gray.opacity(0.4)) : AnyShapeStyle(.tint)))
-                .accessibilityHidden(true)
+            Group {
+                if waiting {
+                    Image(systemName: "person.badge.clock")
+                } else {
+                    Text(String(name.prefix(1)).uppercased())
+                }
+            }
+            .font(.headline)
+            .foregroundStyle(.white)
+            .frame(width: 44, height: 44)
+            .background(Circle().fill(waiting ? AnyShapeStyle(.gray.opacity(0.4)) : AnyShapeStyle(.tint)))
+            .accessibilityHidden(true)
             VStack(alignment: .leading) {
                 Text(name).font(.body).foregroundStyle(Theme.textPrimary)
                 Text(detail).font(.subheadline).foregroundStyle(Theme.textPrimary.opacity(0.6))

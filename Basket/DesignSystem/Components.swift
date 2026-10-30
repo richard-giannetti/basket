@@ -5,6 +5,16 @@ struct PrimaryButtonStyle: ButtonStyle {
     var prominent = true
 
     func makeBody(configuration: Configuration) -> some View {
+        StyledButton(configuration: configuration, prominent: prominent)
+    }
+}
+
+private struct StyledButton: View {
+    let configuration: ButtonStyleConfiguration
+    let prominent: Bool
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
         configuration.label
             .font(.body.weight(.semibold))
             .frame(maxWidth: .infinity, minHeight: 50)
@@ -13,7 +23,7 @@ struct PrimaryButtonStyle: ButtonStyle {
                 RoundedRectangle(cornerRadius: Theme.Radius.row, style: .continuous)
                     .fill(prominent ? AnyShapeStyle(.tint) : AnyShapeStyle(Theme.card))
             )
-            .opacity(configuration.isPressed ? 0.8 : 1)
+            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
             .animation(.spring(duration: 0.25, bounce: 0.2), value: configuration.isPressed)
     }
 }

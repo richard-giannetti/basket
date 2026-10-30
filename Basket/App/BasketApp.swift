@@ -6,6 +6,7 @@ struct BasketApp: App {
 
     init() {
         FirebaseBootstrap.configure()
+        Theme.applyNavigationBarFonts()
         _session = State(initialValue: AppSession())
     }
 
@@ -13,6 +14,7 @@ struct BasketApp: App {
         WindowGroup {
             RootView()
                 .environment(session)
+                .tint(Theme.accent)
         }
     }
 }
