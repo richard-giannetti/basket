@@ -4,7 +4,9 @@ import SwiftUI
 /// edit/delete, long-press and drag to reorder.
 struct ListsView: View {
     @Environment(AppSession.self) private var session
+    @Environment(NotificationManager.self) private var notifications
     @State private var store: HouseholdStore
+    @State private var showPrimer = false
     @State private var path: [String] = []
     @State private var editing: ListEditorSheet.Mode?
     @State private var deleting: ShoppingList?
@@ -88,6 +90,9 @@ struct ListsView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView().tint(Theme.accent) }
         .sheet(isPresented: $showInvite) { InviteSheet().tint(Theme.accent) }
+        .sheet(isPresented: $showPrimer) {
+            NotificationPrimerSheet(partnerName: partnerName).tint(Theme.accent)
+        }
         .confirmationDialog(deleteTitle, isPresented: deletingBinding, titleVisibility: .visible) {
             Button("Delete list and its items", role: .destructive) {
                 if let deleting { store.deleteList(deleting.id) }
@@ -98,7 +103,14 @@ struct ListsView: View {
         .onAppear {
             store.start()
             if let household = session.household { store.ensureCatalog(household: household) }
+            openPendingList()
         }
+        .task {
+            // Ask about notifications only once the household is set up.
+            await notifications.refreshStatus()
+            if notifications.shouldExplain { showPrimer = true }
+        }
+        .onChange(of: notifications.pendingListId) { openPendingList() }
         .onDisappear { store.stop() }
         .onChange(of: store.lists) {
             // Partner deleted the list that is open here → go back with a note.
@@ -107,6 +119,19 @@ struct ListsView: View {
                 store.notice = String(localized: "That list was deleted.")
             }
         }
+    }
+
+    private var partnerName: String? {
+        guard let uid = session.uid, let household = session.household,
+              let partner = household.partnerId(of: uid) else { return nil }
+        return household.name(of: partner)
+    }
+
+    /// From a tapped notification or a basket://list/<id> link.
+    private func openPendingList() {
+        guard let id = notifications.pendingListId else { return }
+        notifications.pendingListId = nil
+        path = [id]
     }
 
     private var deleteTitle: String {

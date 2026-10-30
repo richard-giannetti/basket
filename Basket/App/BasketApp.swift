@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct BasketApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var session: AppSession
 
     init() {
@@ -14,7 +15,13 @@ struct BasketApp: App {
         WindowGroup {
             RootView()
                 .environment(session)
+                .environment(NotificationManager.shared)
                 .tint(Theme.accent)
+                // basket://list/<listId> opens a list (widgets, Siri, shortcuts).
+                .onOpenURL { url in
+                    guard url.scheme == "basket", url.host() == "list" else { return }
+                    NotificationManager.shared.pendingListId = url.lastPathComponent
+                }
         }
     }
 }

@@ -8,5 +8,6 @@ struct AppUser: Codable, Equatable, Sendable {
     var fcmTokens: [String]?
     var notifyOnAdd: Bool?
     var notifyOnBuy: Bool?
+    var notifyOnRestock: Bool?
     var mutedListIds: [String]?
 }

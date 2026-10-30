@@ -52,6 +52,11 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [remote-notification]
+        FirebaseAppDelegateProxyEnabled: false
+        CFBundleURLTypes:
+          - CFBundleURLName: com.richardgiannetti.basket
+            CFBundleURLSchemes: [basket]
     dependencies:
       - package: Firebase
         product: FirebaseAuth

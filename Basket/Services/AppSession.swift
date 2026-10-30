@@ -64,6 +64,7 @@ final class AppSession {
         stopListening()
         uid = newUid
         if newUid != nil { listenToUser() }
+        NotificationManager.shared.userChanged(uid: newUid)
     }
 
     private func listenToUser() {
@@ -114,6 +115,19 @@ final class AppSession {
     // MARK: - Actions
 
     /// Creates or updates `users/{uid}` with the chosen name (works offline).
+    /// Notification toggles on the user record (US-9).
+    func setPreference(_ key: String, _ value: Bool) {
+        guard let uid else { return }
+        db.document("users/\(uid)").updateData([key: value])
+    }
+
+    func setListMuted(_ listId: String, muted: Bool) {
+        guard let uid else { return }
+        db.document("users/\(uid)").updateData([
+            "mutedListIds": muted ? FieldValue.arrayUnion([listId]) : FieldValue.arrayRemove([listId]),
+        ])
+    }
+
     func saveDisplayName(_ name: String) async throws {
         guard let uid else { return }
         let trimmed = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(40))
@@ -150,6 +164,7 @@ final class AppSession {
     #endif
 
     func signOut() {
+        if let uid { NotificationManager.shared.forget(uid: uid) }
         try? Auth.auth().signOut()
         suggestedName = nil
     }

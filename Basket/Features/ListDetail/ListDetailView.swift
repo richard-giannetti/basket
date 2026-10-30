@@ -86,6 +86,11 @@ struct ListDetailView: View {
                     if let list {
                         Button("Edit list", systemImage: "pencil") { editingList = .edit(list) }
                     }
+                    let muted = session.user?.mutedListIds?.contains(listId) ?? false
+                    Button(muted ? "Unmute notifications" : "Mute notifications",
+                           systemImage: muted ? "bell" : "bell.slash") {
+                        session.setListMuted(listId, muted: !muted)
+                    }
                     #if DEBUG
                     if FirebaseBootstrap.usesEmulator && !sections.comingBack.isEmpty {
                         Button("Test: bring back now", systemImage: "clock.arrow.circlepath") {
