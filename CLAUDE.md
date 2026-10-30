@@ -46,6 +46,9 @@ docs/                  PRD sections · scripts/ helper scripts · .claude/ skill
 - Build for simulator (errors/warnings only): `scripts/build.sh`
 - Unit tests (failures only): `scripts/test.sh`
 - Emulators + rules/functions tests: `scripts/firebase-test.sh`
+- Local test server for the simulator app: `scripts/emulators.sh` (run in background; Debug builds
+  without `GoogleService-Info.plist` talk to it and show a "test user" sign-in button)
+- Pretend partner joins a household on the local server: `scripts/fake-partner.sh CODE [Name]`
 - Java for the emulators is at `/opt/homebrew/opt/openjdk@21/bin` — scripts add it to PATH
   themselves; do not edit `~/.zshrc`.
 

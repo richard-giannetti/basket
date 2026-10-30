@@ -4,43 +4,43 @@ _Last updated: 30 Oct 2026_
 
 ## Current phase
 
-**Phase 0 — Scaffold:** built and running in the Simulator panel. **Waiting for Richard** to run
-the Phase 0 checklist in the simulator and say "works". (Testing is in the simulator for now;
-the real iPhone comes later — his choice, 30 Oct 2026.)
+**Phase 1 — Sign-in + household:** built and checked in the simulator against the local test
+server. **Waiting for Richard** to run the Phase 1 checklist in the simulator and say "works".
+(Testing stays in the simulator for now; the real iPhone comes later — his choice.)
 
 ## Done
 
-- Phase 0: Xcode project (from `project.yml` via XcodeGen), Firebase iOS SDK 13.1.1 (Auth,
-  Firestore, Messaging), warm cream home screen with light/dark mode, placeholder app icon,
-  2 unit tests passing, zero warnings in our code.
-- Phase 0: Firebase backend scaffold — `firebase.json`, locked-down `firestore.rules`, TypeScript
-  Cloud Functions (Node 22, europe-west1) with a `ping` health check; 3 emulator tests passing.
-- Setup: installed Firebase CLI 15.34.2, Java 21 (Homebrew, used only by project scripts), XcodeGen.
-- Setup: CLAUDE.md, PRD split into `docs/`, 10 skills, 3 agents, XcodeBuildMCP 2.7.0 in `.mcp.json`.
+- Phase 1: Firestore security rules (members only; app can never change `memberIds` or read
+  invites) + 21 rules tests. Cloud Functions `createHousehold`, `createInvite` (6 chars, no
+  0/O/1/I, 24 h, one use), `joinHousehold` (expired/used/full/unknown codes) + 14 tests.
+- Phase 1 app: Sign in with Apple screen (+ simulator-only test sign-in), name screen, create /
+  join household, invite card with Share, home showing both members live, settings with sign out.
+  13 unit tests, zero warnings. Two-person join verified live in the simulator.
+- Phase 0 (tagged `phase-0-done`): XcodeGen project, Firebase SDK 13.1.1, warm design, app icon.
+- Setup: Firebase CLI, Java 21, XcodeGen; CLAUDE.md, docs/ split, 10 skills, 3 agents, XcodeBuildMCP.
 
 ## Waiting on Richard
 
-1. Run the Phase 0 checklist in the simulator and say "works".
-2. Apple Developer Program: Richard signed up on 30 Oct 2026 (~13:30); waiting for Apple's
-   approval email (can take 24–48 h). Phase 1 needs it for Sign in with Apple.
-3. Later: plug in iPhone + Developer Mode when we move to real-device testing.
+1. Run the Phase 1 checklist in the simulator and say "works".
+2. Apple Developer Program approval email (signed up 30 Oct 2026 ~13:30; 24–48 h).
 
 ## Next steps
 
-1. Richard confirms Phase 0 works in the simulator.
-2. Phase 1 needs from Richard: paid Developer account (Team ID), a Firebase project
-   (Blaze plan + 1 € budget alert), and the `GoogleService-Info.plist` file.
-3. Phase 1 build: rules tests first → `createInvite` / `joinHousehold` → Sign in with Apple →
-   household setup screens.
+1. Richard confirms Phase 1 → tag `phase-1-done`, start Phase 2 (lists, items, emoji catalog,
+   restock, offline).
+2. When the developer account is approved: create the real Firebase project (Blaze + 1 € budget
+   alert), add `GoogleService-Info.plist`, switch to the paid Team ID, test real Sign in with Apple.
 
 ## Known gaps / decisions
 
-- Node 22 for Cloud Functions instead of Node 20 (Node 20 is end-of-life).
-- Using the free Personal Team (`L494C2CUKG`) for now: fine for a blank app, but it can't do
-  Sign in with Apple, push notifications or App Groups. Free-team installs expire after 7 days.
-- `.firebaserc` points to the fake `demo-basket` project (emulator only) until the real one exists.
-- The new agents in `.claude/agents/` load from the next session onward.
-- Firebase MCP server is already provided by the Firebase plugin, so it wasn't added again.
+- Real Sign in with Apple is untested until the paid account exists (simulator uses test sign-in).
+- Added a `createHousehold` callable (not in PRD's list) so clients never create households
+  directly; it will also seed the emoji catalog in Phase 2. Added FirebaseFunctions package.
+- Household doc stores `memberNames` so each person can see the other's name (user docs are private).
+- If someone alone in their own household joins a partner's, their empty household is deleted.
+- Node 22 for Cloud Functions (Node 20 is end-of-life). `.firebaserc` uses fake `demo-basket`.
+- Free Personal Team `L494C2CUKG` for now. Firebase MCP comes from the Firebase plugin.
+- Agents in `.claude/agents/` load from the next session; this session reviewed inline.
 
 ## Identifiers
 
