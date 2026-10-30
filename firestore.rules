@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Phase 0: everything locked. Phase 1 adds membership rules (docs/05-architecture.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -10,6 +10,6 @@ LOG="$ROOT/build/firebase-test.log"; mkdir -p "$ROOT/build"
 firebase emulators:exec --only auth,firestore,functions --project demo-basket \
   "cd functions && npm test --silent" >"$LOG" 2>&1
 STATUS=$?
-grep -E '✗|✘|failing|passing|Error:|AssertionError|FAIL|not ok' "$LOG" | head -40
+grep -E '^# (pass|fail) |not ok|AssertionError|Error:' "$LOG" | head -40
 [ $STATUS -eq 0 ] && echo "FIREBASE TESTS OK" || echo "FIREBASE TESTS FAILED — full log: build/firebase-test.log"
 exit $STATUS
