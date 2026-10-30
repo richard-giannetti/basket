@@ -21,6 +21,17 @@ service cloud.firestore {
         data.displayName.size() <= 40;
     }
 
+    function validList(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 40 &&
+        data.sortIndex is number &&
+        data.colorHex is string && data.iconSymbol is string;
+    }
+
+    function validItem(data) {
+      return data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+        data.nameLower is string && data.isBought is bool && data.addedBy is string;
+    }
+
     match /users/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow create: if signedIn() && request.auth.uid == uid &&
@@ -42,8 +53,28 @@ service cloud.firestore {
         request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys()
           .hasOnly([request.auth.uid]);
 
-      // Lists, items, catalog, categories, history: any member, nobody else.
-      match /{collection}/{document=**} {
+      match /lists/{listId} {
+        allow read, delete: if isMember(householdId);
+        allow create, update: if isMember(householdId) && validList(request.resource.data);
+
+        match /items/{itemId} {
+          allow read, delete: if isMember(householdId);
+          // You can only add items as yourself; who added an item never changes.
+          allow create: if isMember(householdId) && validItem(request.resource.data) &&
+            request.resource.data.addedBy == request.auth.uid;
+          allow update: if isMember(householdId) && validItem(request.resource.data) &&
+            request.resource.data.addedBy == resource.data.addedBy;
+        }
+      }
+
+      // Emoji catalog, categories and autocomplete history: any member, nobody else.
+      match /catalog/{itemId} {
+        allow read, write: if isMember(householdId);
+      }
+      match /categories/{categoryId} {
+        allow read, write: if isMember(householdId);
+      }
+      match /history/{entryId} {
         allow read, write: if isMember(householdId);
       }
     }

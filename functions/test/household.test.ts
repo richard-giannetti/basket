@@ -4,8 +4,11 @@ import { readFileSync } from "node:fs";
 import { initializeTestEnvironment, type RulesTestEnvironment } from "@firebase/rules-unit-testing";
 import { deleteApp, initializeApp, type FirebaseApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, signInAnonymously } from "firebase/auth";
-import { connectFirestoreEmulator, doc, getDoc, getFirestore, setDoc, Timestamp } from "firebase/firestore";
+import {
+  collection, connectFirestoreEmulator, deleteDoc, doc, getDoc, getDocs, getFirestore, setDoc, Timestamp, updateDoc,
+} from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions, httpsCallable } from "firebase/functions";
+import { ports } from "./ports.js";
 
 // Talks to the Auth, Firestore and Functions emulators exactly like the iOS app does.
 let env: RulesTestEnvironment;
@@ -20,11 +23,11 @@ async function person(name: string): Promise<Person> {
   const app = initializeApp({ projectId: "demo-basket", apiKey: "demo-key" }, `${name}-${Math.random()}`);
   apps.push(app);
   const auth = getAuth(app);
-  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  connectAuthEmulator(auth, `http://127.0.0.1:${ports.auth}`, { disableWarnings: true });
   const db = getFirestore(app);
-  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+  connectFirestoreEmulator(db, "127.0.0.1", ports.firestore);
   const fns = getFunctions(app, "europe-west1");
-  connectFunctionsEmulator(fns, "127.0.0.1", 5001);
+  connectFunctionsEmulator(fns, "127.0.0.1", ports.functions);
   const { user } = await signInAnonymously(auth);
   await setDoc(doc(db, `users/${user.uid}`), { displayName: name, householdId: null });
   return {
@@ -52,7 +55,7 @@ async function expectError(promise: Promise<unknown>, code: string, text: RegExp
 before(async () => {
   env = await initializeTestEnvironment({
     projectId: "demo-basket",
-    firestore: { rules: readFileSync("../firestore.rules", "utf8"), host: "127.0.0.1", port: 8080 },
+    firestore: { rules: readFileSync("../firestore.rules", "utf8"), host: "127.0.0.1", port: ports.firestore },
   });
 });
 
@@ -74,6 +77,42 @@ describe("createHousehold", () => {
     assert.deepEqual(h?.memberIds, [alice.uid]);
     assert.deepEqual(h?.memberNames, { [alice.uid]: "Alice" });
     assert.equal((await read(`users/${alice.uid}`))?.householdId, householdId);
+  });
+
+  it("seeds the emoji catalog, categories and a Groceries list", async () => {
+    const alice = await person("Alice");
+    const { householdId } = await alice.call<{ householdId: string }>("createHousehold");
+    let counts: number[] = [];
+    let listName = "";
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      const db = ctx.firestore();
+      const [cats, items, lists] = await Promise.all(
+        ["categories", "catalog", "lists"].map((c) => getDocs(collection(db, `households/${householdId}/${c}`))),
+      );
+      counts = [cats.size, items.size, lists.size];
+      listName = lists.docs[0].get("name");
+    });
+    assert.equal(counts[0], 14);
+    assert.ok(counts[1] >= 150, `catalog has ${counts[1]} items`);
+    assert.equal(counts[2], 1);
+    assert.equal(listName, "Groceries");
+    const nappies = await read(`households/${householdId}/catalog/nappies`);
+    assert.equal(nappies?.categoryId, "baby");
+    assert.equal(nappies?.variant, "Size 4");
+  });
+
+  it("ensureCatalog fills in a household that has no catalog", async () => {
+    const alice = await person("Alice");
+    const { householdId } = await alice.call<{ householdId: string }>("createHousehold");
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await deleteDoc(doc(ctx.firestore(), `households/${householdId}/catalog/milk`));
+      await updateDoc(doc(ctx.firestore(), `households/${householdId}`), { catalogVersion: 0 });
+    });
+    const { added } = await alice.call<{ added: number }>("ensureCatalog");
+    assert.equal(added, 1);
+    assert.equal((await read(`households/${householdId}/catalog/milk`))?.emoji, "🥛");
+    const again = await alice.call<{ added: number }>("ensureCatalog");
+    assert.equal(again.added, 0);
   });
 
   it("returns the same household when called twice", async () => {
@@ -182,7 +221,7 @@ describe("createInvite + joinHousehold", () => {
     const app = initializeApp({ projectId: "demo-basket", apiKey: "demo-key" }, "anon");
     apps.push(app);
     const fns = getFunctions(app, "europe-west1");
-    connectFunctionsEmulator(fns, "127.0.0.1", 5001);
+    connectFunctionsEmulator(fns, "127.0.0.1", ports.functions);
     await expectError(httpsCallable(fns, "createInvite")({}), "unauthenticated", /sign in/);
   });
 });

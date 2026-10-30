@@ -10,4 +10,5 @@ setGlobalOptions({ region: "europe-west1", maxInstances: 5 });
 /** Health check so we can confirm the Functions emulator and the app can talk. */
 export const ping = onCall(() => ({ ok: true, at: new Date().toISOString() }));
 
-export { createHousehold, createInvite, joinHousehold } from "./household.js";
+export { createHousehold, createInvite, ensureCatalog, joinHousehold } from "./household.js";
+export { restockDueItems } from "./restock.js";

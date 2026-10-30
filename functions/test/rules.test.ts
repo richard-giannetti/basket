@@ -7,6 +7,7 @@ import {
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
 import { doc, getDoc, setDoc, updateDoc, deleteDoc } from "firebase/firestore";
+import { ports } from "./ports.js";
 
 let env: RulesTestEnvironment;
 
@@ -17,10 +18,13 @@ const household = {
   memberNames: { alice: "Alice", bob: "Bob" },
 };
 
+const list = { name: "Groceries", sortIndex: 0, colorHex: "#8DB596", iconSymbol: "cart" };
+const item = (addedBy: string, name = "Milk") => ({ name, nameLower: name.toLowerCase(), isBought: false, addedBy });
+
 before(async () => {
   env = await initializeTestEnvironment({
     projectId: "demo-basket",
-    firestore: { rules: readFileSync("../firestore.rules", "utf8") },
+    firestore: { rules: readFileSync("../firestore.rules", "utf8"), host: "127.0.0.1", port: ports.firestore },
   });
 });
 
@@ -34,7 +38,8 @@ beforeEach(async () => {
     const db = ctx.firestore();
     await setDoc(doc(db, "users/alice"), { displayName: "Alice", householdId: "h1" });
     await setDoc(doc(db, "households/h1"), household);
-    await setDoc(doc(db, "households/h1/lists/l1"), { name: "Groceries" });
+    await setDoc(doc(db, "households/h1/lists/l1"), list);
+    await setDoc(doc(db, "households/h1/lists/l1/items/i1"), item("alice"));
     await setDoc(doc(db, "invites/ABC234"), { householdId: "h1", used: false });
   });
 });
@@ -111,16 +116,47 @@ describe("households", () => {
   });
 });
 
-describe("household subcollections", () => {
+describe("lists and items", () => {
   it("lets members read and write lists", async () => {
     await assertSucceeds(getDoc(doc(as("bob"), "households/h1/lists/l1")));
-    await assertSucceeds(setDoc(doc(as("bob"), "households/h1/lists/l2"), { name: "Pharmacy" }));
-    await assertSucceeds(setDoc(doc(as("alice"), "households/h1/lists/l1/items/i1"), { name: "Milk" }));
+    await assertSucceeds(setDoc(doc(as("bob"), "households/h1/lists/l2"), { ...list, name: "Pharmacy" }));
+    await assertSucceeds(updateDoc(doc(as("bob"), "households/h1/lists/l1"), { name: "Super" }));
+    await assertSucceeds(deleteDoc(doc(as("bob"), "households/h1/lists/l1")));
+  });
+
+  it("rejects lists without a name", async () => {
+    await assertFails(setDoc(doc(as("bob"), "households/h1/lists/l2"), { ...list, name: "" }));
+  });
+
+  it("lets members add items as themselves", async () => {
+    await assertSucceeds(setDoc(doc(as("bob"), "households/h1/lists/l1/items/i2"), item("bob", "Eggs")));
+  });
+
+  it("blocks adding an item pretending to be the partner", async () => {
+    await assertFails(setDoc(doc(as("bob"), "households/h1/lists/l1/items/i2"), item("alice", "Eggs")));
+  });
+
+  it("lets the partner tick an item but not change who added it", async () => {
+    await assertSucceeds(updateDoc(doc(as("bob"), "households/h1/lists/l1/items/i1"), { isBought: true, boughtBy: "bob" }));
+    await assertFails(updateDoc(doc(as("bob"), "households/h1/lists/l1/items/i1"), { addedBy: "bob" }));
+  });
+
+  it("rejects an item without a name", async () => {
+    await assertFails(setDoc(doc(as("bob"), "households/h1/lists/l1/items/i2"), item("bob", "")));
   });
 
   it("blocks strangers from lists and items", async () => {
     await assertFails(getDoc(doc(as("mallory"), "households/h1/lists/l1")));
-    await assertFails(setDoc(doc(as("mallory"), "households/h1/lists/l1/items/i1"), { name: "Spam" }));
+    await assertFails(getDoc(doc(as("mallory"), "households/h1/lists/l1/items/i1")));
+    await assertFails(setDoc(doc(as("mallory"), "households/h1/lists/l1/items/i2"), item("mallory", "Spam")));
+  });
+});
+
+describe("catalog and categories", () => {
+  it("lets members edit, blocks strangers", async () => {
+    await assertSucceeds(setDoc(doc(as("alice"), "households/h1/catalog/milk"), { name: "Milk", emoji: "🥛" }));
+    await assertSucceeds(setDoc(doc(as("bob"), "households/h1/categories/baby"), { name: "Baby", hidden: true }));
+    await assertFails(getDoc(doc(as("mallory"), "households/h1/catalog/milk")));
   });
 });
 

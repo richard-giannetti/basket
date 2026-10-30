@@ -1,5 +1,6 @@
 import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
 import { HttpsError, onCall, type CallableRequest } from "firebase-functions/v2/https";
+import { CATALOG, CATALOG_VERSION, CATEGORIES, DEFAULT_LIST } from "./catalogSeed.js";
 import {
   generateInviteCode,
   INVITE_TTL_MS,
@@ -50,7 +51,19 @@ export const createHousehold = onCall(async (req) => {
       ownerId: uid,
       memberIds: [uid],
       memberNames: { [uid]: userData.displayName ?? "" },
+      catalogVersion: CATALOG_VERSION,
       createdAt: FieldValue.serverTimestamp(),
+    });
+    for (const c of CATEGORIES) tx.set(householdRef.collection("categories").doc(c.id), { ...c, hidden: false });
+    for (const item of CATALOG) {
+      const { id, ...data } = item;
+      tx.set(householdRef.collection("catalog").doc(id), { ...data, hidden: false, purchaseCount: 0 });
+    }
+    tx.set(householdRef.collection("lists").doc(), {
+      ...DEFAULT_LIST,
+      createdBy: uid,
+      createdAt: FieldValue.serverTimestamp(),
+      updatedAt: FieldValue.serverTimestamp(),
     });
     tx.update(userRef, { householdId: householdRef.id });
     return { householdId: householdRef.id };
@@ -152,4 +165,41 @@ export const joinHousehold = onCall(async (req) => {
     await db().recursiveDelete(db().doc(`households/${result.oldHouseholdId}`));
   }
   return { householdId: result.householdId };
+});
+
+/**
+ * Adds any starter categories/catalog items a household is missing (households created before
+ * the catalog existed, or after CATALOG_VERSION is bumped). Never overwrites the household's edits.
+ */
+export const ensureCatalog = onCall(async (req) => {
+  const uid = requireUid(req);
+  const user = await db().doc(`users/${uid}`).get();
+  const householdId = (user.data() as UserDoc | undefined)?.householdId;
+  if (!householdId) throw new HttpsError("failed-precondition", "Create a household first.");
+  const householdRef = db().doc(`households/${householdId}`);
+  const household = await householdRef.get();
+  const data = household.data() as (HouseholdDoc & { catalogVersion?: number }) | undefined;
+  if (!data || !data.memberIds.includes(uid)) throw new HttpsError("permission-denied", "You're not in this household.");
+  if ((data.catalogVersion ?? 0) >= CATALOG_VERSION) return { added: 0 };
+
+  const [cats, items] = await Promise.all([
+    householdRef.collection("categories").listDocuments(),
+    householdRef.collection("catalog").listDocuments(),
+  ]);
+  const haveCats = new Set(cats.map((d) => d.id));
+  const haveItems = new Set(items.map((d) => d.id));
+  const batch = db().batch();
+  let added = 0;
+  for (const c of CATEGORIES) {
+    if (!haveCats.has(c.id)) { batch.set(householdRef.collection("categories").doc(c.id), { ...c, hidden: false }); added++; }
+  }
+  for (const item of CATALOG) {
+    if (haveItems.has(item.id)) continue;
+    const { id, ...rest } = item;
+    batch.set(householdRef.collection("catalog").doc(id), { ...rest, hidden: false, purchaseCount: 0 });
+    added++;
+  }
+  batch.update(householdRef, { catalogVersion: CATALOG_VERSION });
+  await batch.commit();
+  return { added };
 });
