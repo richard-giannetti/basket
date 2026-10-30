@@ -49,6 +49,10 @@ docs/                  PRD sections · scripts/ helper scripts · .claude/ skill
 - Local test server for the simulator app: `scripts/emulators.sh` (run in background; Debug builds
   without `GoogleService-Info.plist` talk to it and show a "test user" sign-in button)
 - Pretend partner joins a household on the local server: `scripts/fake-partner.sh CODE [Name]`
+- Real project is `basket-app-57a1b` (`.firebaserc` default). Deploy:
+  `firebase deploy --only firestore:rules,firestore:indexes,functions --project basket-app-57a1b --non-interactive --force`
+  (Richard is logged in to the Firebase CLI). Debug builds use the real project when
+  `Basket/Resources/GoogleService-Info.plist` exists; launch with `-useEmulator` for the local server.
 - Java for the emulators is at `/opt/homebrew/opt/openjdk@21/bin` — scripts add it to PATH
   themselves; do not edit `~/.zshrc`.
 

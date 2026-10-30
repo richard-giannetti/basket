@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "demo-basket"
+    "default": "basket-app-57a1b",
+    "test": "demo-basket"
   }
 }

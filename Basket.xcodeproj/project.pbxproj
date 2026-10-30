@@ -82,6 +82,7 @@
 		E43407FBC5BF24075BB2956E /* AppleSignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = C25158006CE1DD7AB534249F /* AppleSignIn.swift */; };
 		E829306142AAF5543B23C769 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307F6C481CD124093625FB35 /* NotificationManager.swift */; };
 		F3ABC5D1DC4609342DDC0EEA /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F08D2DB372A0FF779D13FB /* WidgetIntents.swift */; };
+		F6E9349B30F421CE05FD1A06 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FE264151EA64FAA0C80D5AD4 /* GoogleService-Info.plist */; };
 		F995CBBDED521A557731C301 /* BasketWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 604C29F342D5D28A691F70B5 /* BasketWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -191,6 +192,7 @@
 		F6AA164544CFF8A48C5B52E4 /* ItemSections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemSections.swift; sourceTree = "<group>"; };
 		F6AB770BC35D2D2AD1FC76BD /* BasketWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasketWidgets.swift; sourceTree = "<group>"; };
 		F7A278EEBB50B506D3EBAD67 /* EmojiSuggester.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmojiSuggester.swift; sourceTree = "<group>"; };
+		FE264151EA64FAA0C80D5AD4 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -333,6 +335,7 @@
 			isa = PBXGroup;
 			children = (
 				35A20C9201E5B03313E24D77 /* Assets.xcassets */,
+				FE264151EA64FAA0C80D5AD4 /* GoogleService-Info.plist */,
 				2580347F226AAFC76C17E7AF /* Info.plist */,
 				F36A0567B8E085B4466E82D9 /* Localizable.xcstrings */,
 			);
@@ -587,6 +590,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				83A6D4002912AF9BE7073CC2 /* Assets.xcassets in Resources */,
+				F6E9349B30F421CE05FD1A06 /* GoogleService-Info.plist in Resources */,
 				1162B66AB48CBEDF1358F131 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
