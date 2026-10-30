@@ -10,8 +10,10 @@ Native iOS shared shopping list for a two-person household. Spec: `PRD.md` is an
 3. When Richard is needed (a website, a login, a button, his iPhone), give numbered click-by-click
    steps and wait for him to say "done".
 4. Work through the phases in `docs/07-build-plan.md` in order. Keep going alone inside a phase.
-   At the end of each phase, stop and give a short checklist to test on the iPhone. Start the next
-   phase only when Richard says it works.
+   At the end of each phase, stop and give a short checklist to test. Start the next phase only
+   when Richard says it works. **For now Richard tests in the iOS Simulator panel inside the
+   Claude app, not on his iPhone** (his choice, 30 Oct 2026). Move to the real iPhone when a
+   feature can't be tested in the simulator (push notifications, two-phone sync) — ask him first.
 5. Save progress with git after every working step (small commits, clear messages).
 6. Keep `PROGRESS.md` to one page and update it before each stop.
 

@@ -8,6 +8,9 @@ description: Write the short iPhone test checklist Richard runs at the end of ea
 Richard is not technical. Write for him, not for a developer.
 
 - Start with one sentence: what this phase added, in plain English.
+- For now Richard tests in the Simulator panel (see CLAUDE.md rule 4): launch the latest build
+  there yourself with the iOS Simulator tool, and write steps as "in the simulator on the right…".
+  Once he moves to his iPhone, use the device steps below.
 - Then "How to get the new version on your iPhone" — numbered click-by-click steps (or "nothing
   to do, I installed it" if done via cable).
 - Then the checklist: 5–10 items, each a single action + what he should see. Example:

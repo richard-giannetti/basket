@@ -4,8 +4,9 @@ _Last updated: 30 Oct 2026_
 
 ## Current phase
 
-**Phase 0 — Scaffold:** built and checked on the simulator. **Waiting for Richard** to plug in his
-iPhone so the blank app can be installed and tested on it (the phase's "done when").
+**Phase 0 — Scaffold:** built and running in the Simulator panel. **Waiting for Richard** to run
+the Phase 0 checklist in the simulator and say "works". (Testing is in the simulator for now;
+the real iPhone comes later — his choice, 30 Oct 2026.)
 
 ## Done
 
@@ -19,13 +20,14 @@ iPhone so the blank app can be installed and tested on it (the phase's "done whe
 
 ## Waiting on Richard
 
-1. Plug in iPhone and enable Developer Mode (steps given in chat) → I install Phase 0 on it.
-2. Soon (not blocking yet): enrol in the paid Apple Developer Program — Phase 1 needs it for
-   Sign in with Apple, and approval can take 24–48 h.
+1. Run the Phase 0 checklist in the simulator and say "works".
+2. Apple Developer Program: Richard signed up on 30 Oct 2026 (~13:30); waiting for Apple's
+   approval email (can take 24–48 h). Phase 1 needs it for Sign in with Apple.
+3. Later: plug in iPhone + Developer Mode when we move to real-device testing.
 
 ## Next steps
 
-1. Install on Richard's iPhone; he runs the Phase 0 checklist and says "works".
+1. Richard confirms Phase 0 works in the simulator.
 2. Phase 1 needs from Richard: paid Developer account (Team ID), a Firebase project
    (Blaze plan + 1 € budget alert), and the `GoogleService-Info.plist` file.
 3. Phase 1 build: rules tests first → `createInvite` / `joinHousehold` → Sign in with Apple →
