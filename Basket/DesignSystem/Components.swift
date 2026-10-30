@@ -17,6 +17,9 @@ private struct StyledButton: View {
     var body: some View {
         configuration.label
             .font(.body.weight(.semibold))
+            .multilineTextAlignment(.center)
+            .padding(.vertical, Theme.Spacing.m)
+            .padding(.horizontal, Theme.Spacing.l)
             .frame(maxWidth: .infinity, minHeight: 50)
             .foregroundStyle(prominent ? Color.white : Theme.textPrimary)
             .background(

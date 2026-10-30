@@ -147,13 +147,19 @@ struct ListsView: View {
 private struct ListCard: View {
     let list: ShoppingList
     let count: Int?
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ScaledMetric(relativeTo: .title3) private var iconSize: CGFloat = 48
 
     var body: some View {
-        HStack(spacing: Theme.Spacing.l) {
+        // Very large text: icon above the name so long names don't break mid-word.
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Theme.Spacing.m))
+            : AnyLayout(HStackLayout(spacing: Theme.Spacing.l))
+        layout {
             Image(systemName: list.iconSymbol)
                 .font(.title3)
                 .foregroundStyle(.white)
-                .frame(width: 48, height: 48)
+                .frame(width: iconSize, height: iconSize)
                 .background(Circle().fill(Color(hex: list.colorHex)))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
@@ -164,9 +170,10 @@ private struct ListCard: View {
                     .font(.subheadline)
                     .foregroundStyle(Theme.textPrimary.opacity(0.6))
             }
-            Spacer()
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(Theme.Spacing.l)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Theme.Radius.card, style: .continuous).fill(Theme.card))
         .accessibilityElement(children: .combine)
     }

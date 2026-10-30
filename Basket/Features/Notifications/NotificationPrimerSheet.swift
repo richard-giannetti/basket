@@ -5,8 +5,19 @@ struct NotificationPrimerSheet: View {
     let partnerName: String?
     @Environment(NotificationManager.self) private var notifications
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        ScrollView {
+            content
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .background(Theme.background.ignoresSafeArea())
+        .presentationDetents(typeSize.isAccessibilitySize ? [.large] : [.medium, .large])
+        .interactiveDismissDisabled()
+    }
+
+    private var content: some View {
         VStack(spacing: Theme.Spacing.l) {
             Image(systemName: "bell.badge")
                 .font(.system(size: 48, weight: .light))
@@ -21,7 +32,6 @@ struct NotificationPrimerSheet: View {
                 .font(.body)
                 .foregroundStyle(Theme.textPrimary.opacity(0.6))
                 .multilineTextAlignment(.center)
-            Spacer()
             Button("Turn on notifications") {
                 Task {
                     await notifications.requestPermission()
@@ -36,8 +46,5 @@ struct NotificationPrimerSheet: View {
             .frame(minHeight: 44)
         }
         .padding(Theme.Spacing.xl)
-        .background(Theme.background.ignoresSafeArea())
-        .presentationDetents([.medium])
-        .interactiveDismissDisabled()
     }
 }

@@ -63,6 +63,7 @@ struct ListDetailView: View {
                             Image(systemName: showBought ? "chevron.up" : "chevron.down")
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(Theme.textPrimary.opacity(0.5))
+                                .accessibilityHidden(true)
                         }
                         .frame(minHeight: 44)
                         .contentShape(Rectangle())
