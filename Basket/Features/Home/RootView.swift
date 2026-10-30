@@ -1,28 +1,40 @@
 import SwiftUI
 
-/// Phase 0 placeholder: a calm, empty home screen.
+/// Picks the screen for where the user is: sign in → name → household → home.
 struct RootView: View {
+    @Environment(AppSession.self) private var session
+
     var body: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
-            VStack(spacing: Theme.Spacing.m) {
-                Image(systemName: "basket")
-                    .font(.system(size: 56, weight: .light))
-                    .foregroundStyle(.tint)
-                    .accessibilityHidden(true)
-                Text(AppConfig.displayName)
-                    .font(Theme.titleFont())
-                    .foregroundStyle(Theme.textPrimary)
-                Text("Shared shopping lists for the two of you.")
-                    .font(.body)
-                    .foregroundStyle(Theme.textPrimary.opacity(0.6))
-                    .multilineTextAlignment(.center)
+            switch session.stage {
+            case .notConfigured:
+                NotConfiguredView()
+            case .loading:
+                ProgressView().accessibilityLabel("Loading")
+            case .signedOut:
+                SignInView()
+            case .needsName:
+                DisplayNameView()
+            case .needsHousehold:
+                HouseholdSetupView()
+            case .ready:
+                HomeView()
             }
-            .padding(Theme.Spacing.xl)
         }
+        .animation(.spring(duration: 0.35, bounce: 0.2), value: session.stage)
+        .task { session.start() }
+    }
+}
+
+private struct NotConfiguredView: View {
+    var body: some View {
+        ContentUnavailableView("Not connected yet",
+                               systemImage: "icloud.slash",
+                               description: Text("This build has no backend settings."))
     }
 }
 
 #Preview {
-    RootView()
+    RootView().environment(AppSession())
 }
