@@ -4,46 +4,52 @@ _Last updated: 30 Oct 2026_
 
 ## Current phase
 
-**Phase 2 — Lists + items:** built and checked in the simulator. **Waiting for Richard** to run
-the Phase 2 checklist and say "works". Testing stays in the simulator for now (his choice).
+**Phase 3 — Notifications + widgets:** code done and checked in the simulator against the local
+test server. **Waiting for Richard** to create the real Firebase project and the Apple push key,
+so real notifications can be tested (the phase's "done when": 20/20 events notify the other phone).
 
 ## Done
 
-- Phase 2: lists home (colour + icon cards, "N to buy", create/edit/delete, drag to reorder);
-  list detail (sticky add bar that keeps focus, "Already on list", items grouped by shop
-  section, tap circle to tick, 5 s Undo + "Bring back in 3/7/10/14/Custom/No", Coming back,
-  collapsed Bought with who/when, Clear bought, edit item sheet); emoji catalog sheet (152
-  tiles, 14 family categories, Frequent row, search, add custom, long-press note/hide, ticks);
-  restock returns at 08:00 with 🔁 (app + hourly `restockDueItems`); rules validate lists/items.
-- Verified in the simulator: partner's item appeared in < 1.5 s; offline edits (server stopped)
-  showed instantly and synced once, with no duplicates, when the server came back.
-- Tests: 21 app unit tests, 47 backend tests (rules, functions, restock), zero warnings.
-- Phase 1 (`phase-1-done`): sign-in, household, invite codes. Phase 0 (`phase-0-done`): scaffold.
+- Phase 3 server: `onItemWritten` (adds and false→true buys only; never the actor; add/buy
+  toggles; per-list mute; first event sent at once, burst within 60 s → one summary that
+  replaces it; dead tokens pruned), `flushNotificationWindows` (every minute), daily grouped
+  restock notice, `sendTestNotification`. 58 backend tests incl. an end-to-end trigger test.
+- Phase 3 app: permission primer after household setup; FCM token on user record (removed on
+  sign-out); actions Mark bought / Undo / Open list / Add item (text) / Snooze 2 days; tap opens
+  the list; Settings toggles + test notification; list ··· → Mute; `basket://list/<id>` links.
+- Widget (small/medium/large + lock-screen circular/rectangular): pick a list, tap a circle to
+  tick (saves straight to Firestore via REST, queues offline and the app retries), "+" opens list.
+  Notification service extension updates the widget from each push.
+- Verified in simulator: primer + iOS prompt, simulated push grouped by list, deep link, widget
+  shows live list, widget tick saved to server, offline widget tick queued then sent by the app.
+- Phases 0–2 tagged `phase-0-done` … `phase-2-done`.
 
 ## Waiting on Richard
 
-1. Run the Phase 2 checklist in the simulator and say "works".
+1. Firebase project setup (steps 1–8 in chat): Blaze + 1 € alert, Firestore europe-west1, Apple
+   sign-in on, iOS app registered, `GoogleService-Info.plist` in the Basket folder, Project ID.
+2. Apple push key (.p8) created and uploaded to Firebase → Cloud Messaging (steps in chat).
 
 ## Next steps
 
-1. Tag `phase-2-done`; start Phase 3 (push notifications, actionable notifications, widgets).
-2. Phase 3 needs the real setup: real Firebase project (Blaze +
-   1 € budget alert), `GoogleService-Info.plist`, APNs key uploaded to Firebase, and a real
-   iPhone (simulators can't receive real pushes reliably).
+1. Put the plist in `Basket/Resources/`, set `.firebaserc`, Richard runs `firebase login`, deploy
+   rules + indexes + functions to europe-west1.
+2. Real-push test: notification arrives on the partner's device, never the actor; widget updates
+   from push (the simulator doesn't run the service extension for simulated pushes — unverified).
+3. Phase 3 review → checklist → tag `phase-3-done`. Then Phase 4 (delete account, polish, compliance).
 
 ## Known gaps / decisions
 
-- Not yet: grouped "3 things are back" restock notification (Phase 3); "always restock" toggle;
-  adding/renaming categories (tiles can be hidden; categories can't yet); learned intervals
-  (US-28, Could); list templates (US-14, Should).
-- Typing in the add bar suggests catalog matches (start of US-13, Should).
-- `createHousehold` also seeds the catalog and a "Groceries" list; `ensureCatalog` fills older
-  households. Household doc stores `memberNames`. Node 22 for functions.
-- Tests use their own emulator ports (`firebase.test.json`) so they run alongside the dev server.
+- Long-press notification actions couldn't be driven from automation; Richard tests them by hand.
+- Widget writes use Firestore's REST API (the full Firebase SDK is too heavy for widgets); the
+  sign-in is shared through a Keychain access group, the list snapshot through the App Group.
+- Not yet: "always restock" toggle; adding/renaming categories; US-28 learned intervals; US-14
+  templates; Siri / Control Center / Live Activity (Should/Could, later).
 - Simulator-only helpers: test sign-in, "Test: bring back now", `-boughtBarSeconds 60`,
-  `scripts/fake-partner.sh`.
+  `scripts/fake-partner.sh`, `build/push-*.apns` with `xcrun simctl push`.
 
 ## Identifiers
 
-- Bundle ID `com.richardgiannetti.basket` · App Group `group.com.richardgiannetti.basket`
-- Apple Team ID: `L494C2CUKG` (paid team, confirmed 30 Oct 2026; already in `project.yml`) · Firebase project: not created yet
+- Bundle IDs `com.richardgiannetti.basket` (+ `.widgets`, `.notificationservice`)
+- App Group `group.com.richardgiannetti.basket` · Keychain group `<TeamID>.com.richardgiannetti.basket.shared`
+- Apple Team ID: `L494C2CUKG` (paid, per Richard 30 Oct 2026) · Firebase project: not created yet
