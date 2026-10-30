@@ -4,9 +4,10 @@ _Last updated: 30 Oct 2026_
 
 ## Current phase
 
-**Phase 3 — Notifications + widgets:** code done and checked in the simulator against the local
-test server. **Waiting for Richard** to create the real Firebase project and the Apple push key,
-so real notifications can be tested (the phase's "done when": 20/20 events notify the other phone).
+**Phase 3 — Notifications + widgets:** live on the real project and running on Richard's iPhone.
+Real Sign in with Apple and a real push (test notification) confirmed on the iPhone, 30 Oct 2026.
+**Waiting for Richard** to run the Phase 3 checklist on his iPhone. The two-phone check (partner's
+add/buy notifies the other phone, 20/20) needs the partner's iPhone registered and installed.
 
 ## Done
 
@@ -26,17 +27,14 @@ so real notifications can be tested (the phase's "done when": 20/20 events notif
 
 ## Waiting on Richard
 
-1. Firebase project setup (steps 1–8 in chat): Blaze + 1 € alert, Firestore europe-west1, Apple
-   sign-in on, iOS app registered, `GoogleService-Info.plist` in the Basket folder, Project ID.
-2. Apple push key (.p8) created and uploaded to Firebase → Cloud Messaging (steps in chat).
+1. Run the Phase 3 checklist on the iPhone.
+2. When convenient: partner's iPhone plugged in once (register UDID, install) for the two-phone test.
 
 ## Next steps
 
-1. Put the plist in `Basket/Resources/`, set `.firebaserc`, Richard runs `firebase login`, deploy
-   rules + indexes + functions to europe-west1.
-2. Real-push test: notification arrives on the partner's device, never the actor; widget updates
-   from push (the simulator doesn't run the service extension for simulated pushes — unverified).
-3. Phase 3 review → checklist → tag `phase-3-done`. Then Phase 4 (delete account, polish, compliance).
+1. Two-phone test with the partner's iPhone (20 add/buy events; never notify yourself; widget
+   updates from push via the service extension — not yet seen working).
+2. Tag `phase-3-done`, then Phase 4 (delete account, privacy policy, accessibility, icon, polish).
 
 ## Known gaps / decisions
 
@@ -52,4 +50,9 @@ so real notifications can be tested (the phase's "done when": 20/20 events notif
 
 - Bundle IDs `com.richardgiannetti.basket` (+ `.widgets`, `.notificationservice`)
 - App Group `group.com.richardgiannetti.basket` · Keychain group `<TeamID>.com.richardgiannetti.basket.shared`
-- Apple Team ID: `L494C2CUKG` (paid, per Richard 30 Oct 2026) · Firebase project: not created yet
+- Apple Team ID: `L494C2CUKG` (paid — confirmed by device signing) · Firebase project `basket-app-57a1b`
+  (Blaze, Firestore in europe-west1 — recreated there 30 Oct after it was first made in nam5)
+- Test iPhone is registered; find its ID with `xcrun devicectl list devices`
+- Install on iPhone: build with `-destination 'id=<UDID>' -allowProvisioningUpdates` (run in a
+  Terminal tab the first time so macOS can ask for keychain access), then
+  `xcrun devicectl device install app --device <UDID> build/DerivedData/Build/Products/Debug-iphoneos/Basket.app`
