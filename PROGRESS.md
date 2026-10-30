@@ -4,10 +4,16 @@ _Last updated: 30 Oct 2026_
 
 ## Current phase
 
-**Phase 4 — Polish + compliance:** built, deployed and installed on Richard's iPhone.
-**Waiting for Richard** to run the Phase 4 checklist on his iPhone. Phase 3's two-phone check is still open (needs partner's iPhone).
+**Phase 5 — TestFlight:** Basket 1.0 (build 4) uploaded to App Store Connect as
+"Basket – Family List" (app id 6828925396), 30 Oct 2026. **Waiting for Richard:** partner accepts the
+App Store Connect invite (Admin), both added to the "Family" internal TestFlight group, build
+"Ready to Test", both install via TestFlight. Then the two-phone check (open since Phase 3).
 
 ## Done
+
+- Phase 5: `scripts/release.sh` (bumps build number, archives, uploads; `--archive-only` to test);
+  `scripts/ExportOptions.plist`; version 1.0; every target pinned to iPhone-only (upload failed
+  first because extensions defaulted to iPhone+iPad). Phase 4 tagged `phase-4-done`.
 
 - Phase 4: Delete account (server `deleteAccount` + Settings with clear warning; partner keeps
   the household and becomes owner, last member deletes everything incl. invites; 3 tests);
@@ -32,14 +38,15 @@ _Last updated: 30 Oct 2026_
 
 ## Waiting on Richard
 
-1. Phase 4 checklist on the iPhone.
-2. When convenient: partner's iPhone plugged in once (register UDID, install) for the two-phone test.
+1. Partner accepts invite → add them to the Family TestFlight group → both install via TestFlight.
+2. Tell Claude when ready for the two-phone check.
 
 ## Next steps
 
-1. Two-phone test with the partner's iPhone (20 add/buy events; never notify yourself; widget
-   updates from push via the service extension — not yet seen working).
-2. Tag `phase-3-done`, then Phase 4 (delete account, privacy policy, accessibility, icon, polish).
+1. Two-phone check on TestFlight builds: join with code, adds/buys notify the other phone
+   (aim 20/20), never yourself, grouping, long-press actions, widget updates from a push.
+2. Tag `phase-3-done` and `phase-5-done`. TestFlight builds expire after 90 days: re-run
+   `scripts/release.sh` before ~28 Jan 2027.
 
 ## Known gaps / decisions
 
