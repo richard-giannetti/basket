@@ -35,13 +35,5 @@
       "port": 4000
     },
     "singleProjectMode": true
-  },
-  "hosting": {
-    "public": "site",
-    "ignore": [
-      "firebase.json",
-      "**/.*"
-    ],
-    "cleanUrls": false
   }
 }

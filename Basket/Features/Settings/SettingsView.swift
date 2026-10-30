@@ -61,8 +61,8 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Link("Privacy policy", destination: AppConfig.privacyPolicyURL)
-                    Link("Help and contact", destination: AppConfig.supportURL)
+                    NavigationLink("Privacy") { InfoPage.privacy }
+                    NavigationLink("Help") { InfoPage.help }
                 }
 
                 Section {

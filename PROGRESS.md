@@ -5,14 +5,14 @@ _Last updated: 30 Oct 2026_
 ## Current phase
 
 **Phase 4 — Polish + compliance:** built, deployed and installed on Richard's iPhone.
-**Waiting for Richard** to (1) choose the contact email and OK publishing the privacy/help pages,
-(2) run the Phase 4 checklist. Phase 3's two-phone check is still open (needs partner's iPhone).
+**Waiting for Richard** to run the Phase 4 checklist on his iPhone. Phase 3's two-phone check is still open (needs partner's iPhone).
 
 ## Done
 
 - Phase 4: Delete account (server `deleteAccount` + Settings with clear warning; partner keeps
   the household and becomes owner, last member deletes everything incl. invites; 3 tests);
-  privacy policy + help pages written in `site/` (Firebase Hosting, not yet published);
+  Privacy and Help screens inside Settings (nothing published on the web — Richard's choice,
+  TestFlight-only; web versions kept in `site/` with a README for a future App Store release);
   privacy manifests for app, widget, notification extension; icon dark + tinted variants;
   large-text fixes (primer sheet scrolls, buttons wrap, list cards stack); VoiceOver check.
 
@@ -32,9 +32,8 @@ _Last updated: 30 Oct 2026_
 
 ## Waiting on Richard
 
-1. Contact email for the privacy/help pages, and OK to publish them at basket-app-57a1b.web.app.
-2. Phase 4 checklist on the iPhone.
-3. When convenient: partner's iPhone plugged in once (register UDID, install) for the two-phone test.
+1. Phase 4 checklist on the iPhone.
+2. When convenient: partner's iPhone plugged in once (register UDID, install) for the two-phone test.
 
 ## Next steps
 
