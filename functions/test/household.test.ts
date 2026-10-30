@@ -16,6 +16,7 @@ const apps: FirebaseApp[] = [];
 
 interface Person {
   uid: string;
+  db: ReturnType<typeof getFirestore>;
   call: <T = Record<string, unknown>>(name: string, data?: unknown) => Promise<T>;
 }
 
@@ -32,6 +33,7 @@ async function person(name: string): Promise<Person> {
   await setDoc(doc(db, `users/${user.uid}`), { displayName: name, householdId: null });
   return {
     uid: user.uid,
+    db,
     call: async <T>(fn: string, data?: unknown) => (await httpsCallable(fns, fn)(data ?? {})).data as T,
   };
 }
@@ -223,5 +225,34 @@ describe("createInvite + joinHousehold", () => {
     const fns = getFunctions(app, "europe-west1");
     connectFunctionsEmulator(fns, "127.0.0.1", ports.functions);
     await expectError(httpsCallable(fns, "createInvite")({}), "unauthenticated", /sign in/);
+  });
+});
+
+describe("onItemWritten trigger (end to end)", () => {
+  it("notifies the partner when an item is added, not the person who added it", async () => {
+    const alice = await person("Alice");
+    const bob = await person("Bob");
+    const { householdId } = await alice.call<{ householdId: string }>("createHousehold");
+    const { code } = await alice.call<{ code: string }>("createInvite");
+    await bob.call("joinHousehold", { code });
+    await updateDoc(doc(alice.db, `users/${alice.uid}`), { fcmTokens: ["alice-phone"] });
+    await updateDoc(doc(bob.db, `users/${bob.uid}`), { fcmTokens: ["bob-phone"] });
+    const lists = await getDocs(collection(alice.db, `households/${householdId}/lists`));
+    await setDoc(doc(alice.db, `households/${householdId}/lists/${lists.docs[0].id}/items/i1`), {
+      name: "Eggs", nameLower: "eggs", isBought: false, addedBy: alice.uid,
+    });
+
+    let outbox: Record<string, unknown>[] = [];
+    for (let i = 0; i < 50 && outbox.length === 0; i++) {
+      await new Promise((r) => setTimeout(r, 200));
+      await env.withSecurityRulesDisabled(async (ctx) => {
+        outbox = (await getDocs(collection(ctx.firestore(), "debugOutbox"))).docs.map((d) => d.data());
+      });
+    }
+    assert.equal(outbox.length, 1);
+    assert.equal(outbox[0].token, "bob-phone");
+    const message = outbox[0].message as { notification: { title: string; body: string } };
+    assert.equal(message.notification.title, "Groceries");
+    assert.equal(message.notification.body, "Alice added Eggs");
   });
 });

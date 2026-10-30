@@ -1,6 +1,7 @@
 import { FieldValue, Timestamp, type Firestore } from "firebase-admin/firestore";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { getFirestore } from "firebase-admin/firestore";
+import { defaultSender, sendRestockNotices } from "./notify.js";
 
 /**
  * Moves "Coming back" items whose restockAt has passed back to To buy with a 🔁 badge
@@ -53,6 +54,9 @@ export async function runRestock(db: Firestore, now: Date) {
 export const restockDueItems = onSchedule(
   { schedule: "every 60 minutes", timeZone: "Europe/Madrid" },
   async () => {
-    await runRestock(getFirestore(), new Date());
+    const db = getFirestore();
+    const now = new Date();
+    const back = await runRestock(db, now);
+    await sendRestockNotices(db, defaultSender(db), back, now);
   },
 );

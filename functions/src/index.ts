@@ -12,3 +12,4 @@ export const ping = onCall(() => ({ ok: true, at: new Date().toISOString() }));
 
 export { createHousehold, createInvite, ensureCatalog, joinHousehold } from "./household.js";
 export { restockDueItems } from "./restock.js";
+export { flushNotificationWindows, onItemWritten, sendTestNotification } from "./notify.js";
