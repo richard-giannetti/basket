@@ -65,6 +65,10 @@ final class ListDetailModel {
                                        "updatedAt": FieldValue.serverTimestamp()]
             if let note { data["note"] = note }
             itemsRef.document(existing.id).updateData(data)
+            mutateLocally(existing.id) {
+                $0.quantity = ItemRules.incrementQuantity(existing.quantity)
+                if let note { $0.note = note }
+            }
         } else {
             create(name: tile.name, tile: tile, note: note ?? tile.variant)
         }
@@ -72,6 +76,13 @@ final class ListDetailModel {
     }
 
     func isOnList(_ tile: CatalogItem) -> Bool { unbought(matching: tile) != nil }
+
+    /// Applies a change to the on-screen copy right away, so quick repeated taps see it before
+    /// the Firestore listener fires. The next snapshot replaces it with the stored truth.
+    private func mutateLocally(_ id: String, _ change: (inout Item) -> Void) {
+        guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+        change(&items[index])
+    }
 
     private func unbought(matching tile: CatalogItem) -> Item? {
         items.first { !$0.isBought && ($0.catalogItemId == tile.id || $0.nameLower == tile.name.lowercased()) }
@@ -93,6 +104,10 @@ final class ListDetailModel {
         if let tile { data["catalogItemId"] = tile.id }
         if let note, !note.isEmpty { data["note"] = note }
         itemsRef.document(id).setData(data)
+        items.append(Item(id: id, name: name, nameLower: ItemRules.normalizedName(name),
+                          note: (note?.isEmpty ?? true) ? nil : note, isBought: false,
+                          emoji: data["emoji"] as? String, categoryId: data["categoryId"] as? String,
+                          catalogItemId: tile?.id, addedBy: store.uid))
     }
 
     // MARK: - Buying (US-6, US-25)
@@ -112,6 +127,12 @@ final class ListDetailModel {
             "updatedAt": FieldValue.serverTimestamp(),
         ])
         store.recordPurchase(item.catalogItemId)
+        mutateLocally(item.id) {
+            $0.isBought = true
+            $0.boughtBy = store.uid
+            $0.boughtAt = .now
+            $0.restocked = nil
+        }
         return item
     }
 
@@ -125,6 +146,13 @@ final class ListDetailModel {
             "updatedAt": FieldValue.serverTimestamp(),
         ])
         store.recordPurchase(item.catalogItemId, delta: -1)
+        mutateLocally(item.id) {
+            $0.isBought = false
+            $0.boughtBy = nil
+            $0.boughtAt = nil
+            $0.restockAt = nil
+            $0.restockDays = nil
+        }
     }
 
     /// "Bring back in N days" — nil means no.
@@ -143,6 +171,10 @@ final class ListDetailModel {
             ])
         }
         store.rememberRestockDays(item.catalogItemId, days: days)
+        mutateLocally(item.id) {
+            $0.restockDays = days
+            $0.restockAt = days.map { RestockSchedule.date(days: $0, from: .now) }
+        }
     }
 
     /// The server sweeps hourly; the app also brings back due items as soon as it sees them.
@@ -187,13 +219,17 @@ final class ListDetailModel {
 
     func delete(_ item: Item) {
         itemsRef.document(item.id).delete()
+        items.removeAll { $0.id == item.id }
     }
 
     /// US-11: removes bought items. "Coming back" items are kept.
     func clearBought() {
         let batch = Firestore.firestore().batch()
-        for item in sections.bought { batch.deleteDocument(itemsRef.document(item.id)) }
+        let bought = sections.bought
+        for item in bought { batch.deleteDocument(itemsRef.document(item.id)) }
         batch.commit()
+        let ids = Set(bought.map(\.id))
+        items.removeAll { ids.contains($0.id) }
     }
 
     #if DEBUG

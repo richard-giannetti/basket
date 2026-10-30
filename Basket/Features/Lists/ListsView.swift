@@ -26,9 +26,9 @@ struct ListsView: View {
                 }
 
                 ForEach(store.lists) { list in
-                    NavigationLink(value: list.id) {
-                        ListCard(list: list, count: store.unboughtCounts[list.id])
-                    }
+                    ListCard(list: list, count: store.unboughtCounts[list.id])
+                        // Hidden link keeps the whole card tappable without a chevron outside it.
+                        .background(NavigationLink(value: list.id) { EmptyView() }.opacity(0))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
                     .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))

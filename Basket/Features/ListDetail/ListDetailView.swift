@@ -143,7 +143,7 @@ struct ListDetailView: View {
         .onDisappear { model.stop() }
         .task(id: justBought?.id) {
             guard justBought != nil else { return }
-            try? await Task.sleep(for: .seconds(5))
+            try? await Task.sleep(for: .seconds(BoughtBar.displaySeconds))
             withAnimation { justBought = nil }
         }
         .task(id: notice) {

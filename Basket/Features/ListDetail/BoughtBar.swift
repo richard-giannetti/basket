@@ -2,6 +2,12 @@ import SwiftUI
 
 /// Shown for 5 s after ticking: Undo, and "Bring back in 3 · 7 · 10 · 14 days · Custom · No" (US-6, US-25).
 struct BoughtBar: View {
+    /// 5 s per the PRD. Tests can stretch it with the launch argument `-boughtBarSeconds 30`.
+    static var displaySeconds: Double {
+        let override = UserDefaults.standard.double(forKey: "boughtBarSeconds")
+        return override > 0 ? override : 5
+    }
+
     let item: Item
     /// The interval chosen last time for this item.
     let preselected: Int?
