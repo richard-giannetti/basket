@@ -1,9 +1,54 @@
 rules_version = '2';
 
-// Phase 0: everything locked. Phase 1 adds membership rules (docs/05-architecture.md).
+// Membership rules (docs/05-architecture.md "Security rules").
+// Households are created and joined only through Cloud Functions; clients never touch
+// memberIds, ownerId or invites.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMember(householdId) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/households/$(householdId)).data.memberIds;
+    }
+
+    function validUser(data) {
+      return data.displayName is string &&
+        data.displayName.size() > 0 &&
+        data.displayName.size() <= 40;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid &&
+        request.resource.data.householdId == null &&
+        validUser(request.resource.data);
+      allow update: if signedIn() && request.auth.uid == uid &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny(['householdId', 'createdAt']) &&
+        validUser(request.resource.data);
+      // Account deletion goes through the deleteAccount function (Phase 4).
+      allow delete: if false;
+    }
+
+    match /households/{householdId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberIds;
+      allow create, delete: if false;
+      // Members may rename the household and change only their own entry in memberNames.
+      allow update: if signedIn() && request.auth.uid in resource.data.memberIds &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'memberNames']) &&
+        request.resource.data.memberNames.diff(resource.data.memberNames).affectedKeys()
+          .hasOnly([request.auth.uid]);
+
+      // Lists, items, catalog, categories, history: any member, nobody else.
+      match /{collection}/{document=**} {
+        allow read, write: if isMember(householdId);
+      }
+    }
+
+    match /invites/{code} {
       allow read, write: if false;
     }
   }
