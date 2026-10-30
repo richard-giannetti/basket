@@ -29,6 +29,12 @@ enum HouseholdService {
     }
 
     private struct TestResponse: Decodable, Sendable { let sent: Int }
+    private struct DeleteResponse: Decodable, Sendable { let deleted: Bool }
+
+    static func deleteAccount() async throws {
+        let callable: Callable<Empty, DeleteResponse> = functions.httpsCallable("deleteAccount")
+        _ = try await callable.call(Empty())
+    }
 
     static func sendTestNotification() async throws {
         let callable: Callable<Empty, TestResponse> = functions.httpsCallable("sendTestNotification")

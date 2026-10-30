@@ -168,6 +168,15 @@ final class AppSession {
     }
     #endif
 
+    /// US-12. The server removes the user record, membership and sign-in; then this phone forgets them.
+    func deleteAccount() async throws {
+        guard let uid else { return }
+        NotificationManager.shared.forget(uid: uid)
+        try await HouseholdService.deleteAccount()
+        try? Auth.auth().signOut()
+        WidgetSync.signedOut()
+    }
+
     func signOut() {
         if let uid { NotificationManager.shared.forget(uid: uid) }
         try? Auth.auth().signOut()

@@ -7,6 +7,9 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     @State private var confirmSignOut = false
+    @State private var confirmDelete = false
+    @State private var deleting = false
+    @State private var deleteError: String?
     @State private var testMessage: String?
     @State private var sendingTest = false
 
@@ -58,7 +61,28 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link("Privacy policy", destination: AppConfig.privacyPolicyURL)
+                    Link("Help and contact", destination: AppConfig.supportURL)
+                }
+
+                Section {
                     Button("Sign out", role: .destructive) { confirmSignOut = true }
+                }
+
+                Section {
+                    Button(role: .destructive) {
+                        confirmDelete = true
+                    } label: {
+                        HStack {
+                            Text("Delete account")
+                            if deleting { Spacer(); ProgressView() }
+                        }
+                    }
+                    .disabled(deleting)
+                } footer: {
+                    if let deleteError {
+                        Text(deleteError).foregroundStyle(.red)
+                    }
                 }
                 Section {
                     LabeledContent("Version", value: "\(AppConfig.version) (\(AppConfig.build))")
@@ -83,7 +107,34 @@ struct SettingsView: View {
                     dismiss()
                 }
             }
+            .alert("Delete your account?", isPresented: $confirmDelete) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete", role: .destructive, action: deleteAccount)
+            } message: {
+                Text(deleteMessage)
+            }
             .task { await notifications.refreshStatus() }
+        }
+    }
+
+    private var deleteMessage: String {
+        if let household = session.household, household.memberIds.count > 1 {
+            return String(localized: "Your name and sign-in are removed. Your partner keeps the household and all lists. This can’t be undone.")
+        }
+        return String(localized: "Your name, sign-in, household and all lists are deleted. This can’t be undone.")
+    }
+
+    private func deleteAccount() {
+        deleting = true
+        deleteError = nil
+        Task {
+            defer { deleting = false }
+            do {
+                try await session.deleteAccount()
+                dismiss()
+            } catch {
+                deleteError = FriendlyError.message(error)
+            }
         }
     }
 
