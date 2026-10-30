@@ -33,6 +33,7 @@ targets:
     platform: iOS
     sources:
       - path: Basket
+      - path: Shared
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket
@@ -58,6 +59,10 @@ targets:
           - CFBundleURLName: com.richardgiannetti.basket
             CFBundleURLSchemes: [basket]
     dependencies:
+      - target: BasketWidgets
+        embed: true
+      - target: BasketNotificationService
+        embed: true
       - package: Firebase
         product: FirebaseAuth
       - package: Firebase
@@ -66,6 +71,45 @@ targets:
         product: FirebaseMessaging
       - package: Firebase
         product: FirebaseFunctions
+
+  BasketWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BasketWidgets
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket.widgets
+        CODE_SIGN_ENTITLEMENTS: BasketWidgets/BasketWidgets.entitlements
+    info:
+      path: BasketWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  BasketNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BasketNotificationService
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket.notificationservice
+        CODE_SIGN_ENTITLEMENTS: BasketNotificationService/BasketNotificationService.entitlements
+    info:
+      path: BasketNotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
 
   BasketTests:
     type: bundle.unit-test

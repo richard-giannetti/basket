@@ -104,6 +104,7 @@ struct ListsView: View {
             store.start()
             if let household = session.household { store.ensureCatalog(household: household) }
             openPendingList()
+            WidgetSync.flushPendingWrites()
         }
         .task {
             // Ask about notifications only once the household is set up.

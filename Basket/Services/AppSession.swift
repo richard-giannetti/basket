@@ -52,7 +52,11 @@ final class AppSession {
         started = true
         // Before the first callback we don't know yet whether someone is signed in.
         uid = Auth.auth().currentUser?.uid
-        if uid != nil { listenToUser() }
+        if uid != nil {
+            listenToUser()
+            WidgetSync.saveCredentials()
+            NotificationManager.shared.userChanged(uid: uid)
+        }
         authHandle = Auth.auth().addStateDidChangeListener { [weak self] _, firebaseUser in
             let newUid = firebaseUser?.uid
             Task { @MainActor in self?.authChanged(newUid) }
@@ -65,6 +69,7 @@ final class AppSession {
         uid = newUid
         if newUid != nil { listenToUser() }
         NotificationManager.shared.userChanged(uid: newUid)
+        if newUid != nil { WidgetSync.saveCredentials() }
     }
 
     private func listenToUser() {
@@ -166,6 +171,7 @@ final class AppSession {
     func signOut() {
         if let uid { NotificationManager.shared.forget(uid: uid) }
         try? Auth.auth().signOut()
+        WidgetSync.signedOut()
         suggestedName = nil
     }
 }

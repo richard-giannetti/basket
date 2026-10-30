@@ -18,6 +18,7 @@ export interface ItemEvent {
   type: EventType;
   itemId: string;
   itemName: string;
+  emoji?: string;
 }
 
 interface UserDoc {
@@ -81,9 +82,10 @@ export function detectEvent(
 ): { event: ItemEvent; actor: string } | null {
   if (!after) return null; // deleted
   const name = String(after.name ?? "");
+  const emoji = typeof after.emoji === "string" ? after.emoji : undefined;
   if (!before) {
     if (after.isBought === true) return null;
-    return { event: { type: "added", itemId, itemName: name }, actor: String(after.addedBy ?? "") };
+    return { event: { type: "added", itemId, itemName: name, ...(emoji ? { emoji } : {}) }, actor: String(after.addedBy ?? "") };
   }
   if (before.isBought !== true && after.isBought === true && after.boughtBy) {
     return { event: { type: "bought", itemId, itemName: name }, actor: String(after.boughtBy) };
@@ -157,6 +159,7 @@ function buildPushes(ctx: ListContext, events: ItemEvent[], collapseId: string):
             action: single?.type ?? "grouped",
             itemId: single?.itemId ?? "",
             itemName: single?.itemName ?? "",
+            emoji: single?.emoji ?? "",
           },
           apns: {
             headers: { "apns-collapse-id": collapseId.slice(0, 64) },

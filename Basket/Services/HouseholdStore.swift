@@ -13,6 +13,8 @@ final class HouseholdStore {
     private(set) var lists: [ShoppingList] = []
     private(set) var listsLoaded = false
     private(set) var unboughtCounts: [String: Int] = [:]
+    /// Newest unbought items per list, for the widget snapshot.
+    @ObservationIgnored private var widgetItems: [String: [WidgetSnapshot.Item]] = [:]
     private(set) var categories: [Category] = []
     private(set) var catalog: [CatalogItem] = []
     /// Short message shown on the lists screen, e.g. when the partner deletes an open list.
@@ -66,9 +68,14 @@ final class HouseholdStore {
         Task { try? await HouseholdService.ensureCatalog() }
     }
 
+    private func syncWidget() {
+        WidgetSync.write(householdId: householdId, lists: lists, counts: unboughtCounts, items: widgetItems)
+    }
+
     private func listsChanged(_ newLists: [ShoppingList]) {
         lists = newLists
         listsLoaded = true
+        syncWidget()
         let ids = Set(newLists.map(\.id))
         for (id, listener) in countListeners where !ids.contains(id) {
             listener.remove()
@@ -78,8 +85,16 @@ final class HouseholdStore {
         for id in ids where countListeners[id] == nil {
             countListeners[id] = listRef(id).collection("items").whereField("isBought", isEqualTo: false)
                 .addSnapshotListener { [weak self] snapshot, _ in
-                    guard let count = snapshot?.count else { return }
-                    Task { @MainActor in self?.unboughtCounts[id] = count }
+                    guard let snapshot else { return }
+                    let items = snapshot.decoded(Item.self, id: \.id)
+                        .sorted { ($0.addedAt ?? .distantFuture) > ($1.addedAt ?? .distantFuture) }
+                        .prefix(WidgetSnapshot.maxItems)
+                        .map { WidgetSnapshot.Item(id: $0.id, name: $0.name, emoji: $0.emoji ?? "🛒", detail: $0.detail) }
+                    Task { @MainActor in
+                        self?.unboughtCounts[id] = snapshot.count
+                        self?.widgetItems[id] = items
+                        self?.syncWidget()
+                    }
                 }
         }
     }
