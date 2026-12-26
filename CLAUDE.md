@@ -15,6 +15,9 @@ Native iOS shared shopping list for a two-person household. Spec: `PRD.md` is an
    Claude app, not on his iPhone** (his choice, 30 Oct 2026). Move to the real iPhone when a
    feature can't be tested in the simulator (push notifications, two-phone sync) — ask him first.
 5. Save progress with git after every working step (small commits, clear messages).
+   Push every commit to GitHub (`origin main`) straight away, no need to ask (his choice, 26 Dec 2026).
+   The repo is **public**: before each push, check the diff for secrets and personal details
+   (emails, device IDs, family).
 6. Keep `PROGRESS.md` to one page and update it before each stop.
 
 ## Stack
