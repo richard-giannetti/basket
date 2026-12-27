@@ -10,6 +10,13 @@ build/
 *.xcarchive
 
 
+# Made by XcodeGen from project.yml
+Basket.xcodeproj/
+
+# Your own app name and IDs (scripts/setup.sh)
+Config/Local.xcconfig
+Config/Local.xcconfig.backup
+
 # Secrets — never commit
 GoogleService-Info.plist
 *.p8

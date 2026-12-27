@@ -12,7 +12,7 @@ Read docs/04-functional-requirements.md "iPhone-native surfaces" first.
   Widgets, notifications, Siri, Shortcuts and Control Center all call these — never duplicate logic.
 - Intents write to Firestore with the signed-in user. Share Firebase Auth across app and
   extensions with a Keychain access group (`Auth.auth().useUserAccessGroup(...)`) and the same
-  App Group `group.com.richardgiannetti.basket`.
+  App Group `group.<bundle ID>`.
 - Widget data = small JSON cache in the App Group container (`SharedCacheStore`), written by the
   app on every snapshot change and by the Notification Service Extension on each push. After a
   write call `WidgetCenter.shared.reloadAllTimelines()`.

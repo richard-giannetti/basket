@@ -9,19 +9,13 @@ v1 is TestFlight internal testing only (docs/08-risks-decisions.md). App Store s
 
 ## Before archiving
 - Phase review passed; `MARKETING_VERSION` bumped if user-visible change; `CURRENT_PROJECT_VERSION`
-  always bumped (in `project.yml`).
+  is bumped by the script (in `project.yml`).
 - Release config uses the real `GoogleService-Info.plist` and production Firebase (no emulator flags).
 - `PrivacyInfo.xcprivacy` present; export compliance: `ITSAppUsesNonExemptEncryption = NO`.
 
 ## Archive + upload (Claude runs)
-```bash
-xcodebuild -project Basket.xcodeproj -scheme Basket -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath build/Basket.xcarchive \
-  -allowProvisioningUpdates archive 2>&1 | grep -E 'error:|ARCHIVE'
-xcodebuild -exportArchive -archivePath build/Basket.xcarchive -exportPath build/export \
-  -exportOptionsPlist scripts/ExportOptions.plist -allowProvisioningUpdates 2>&1 | grep -E 'error:|EXPORT'
-```
-`ExportOptions.plist`: method `app-store-connect`, destination `upload`, teamID set.
+`scripts/release.sh` raises the build number, archives and uploads (`--archive-only` to test).
+It needs the bundle ID and Team ID in `Config/Local.xcconfig` (`scripts/setup.sh`).
 Uploading needs Richard signed into Xcode with his Apple ID (Xcode → Settings → Accounts).
 
 ## Richard's steps (give numbered clicks)

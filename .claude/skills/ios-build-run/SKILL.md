@@ -16,16 +16,16 @@ Output must show **errors and warnings only** — never paste full xcodebuild lo
    ```bash
    APP=$(find build/DerivedData/Build/Products/Debug-iphonesimulator -maxdepth 1 -name 'Basket.app')
    xcrun simctl boot "iPhone 17" 2>/dev/null; open -a Simulator
-   xcrun simctl install booted "$APP" && xcrun simctl launch booted com.richardgiannetti.basket
+   xcrun simctl install booted "$APP" && xcrun simctl launch booted <bundle ID from Config/>
    ```
 4. Verify visually with a screenshot (`xcrun simctl io booted screenshot build/shot.png`) and
    look at it before claiming a UI change works.
 
 ## Richard's iPhone
 - Needs: iPhone plugged in (or same Wi-Fi after first pairing), Developer Mode on, team set in
-  `project.yml` (`DEVELOPMENT_TEAM`). Find the device: `xcrun devicectl list devices`.
+  `Config/Local.xcconfig` (`DEVELOPMENT_TEAM`). Find the device: `xcrun devicectl list devices`.
 - Build: `xcodebuild -project Basket.xcodeproj -scheme Basket -destination 'id=<UDID>' -derivedDataPath build/DerivedData -allowProvisioningUpdates build 2>&1 | grep -E 'error:|BUILD'`
 - Install + launch: `xcrun devicectl device install app --device <UDID> <path to Debug-iphoneos/Basket.app>`
-  then `xcrun devicectl device process launch --device <UDID> com.richardgiannetti.basket`.
+  then `xcrun devicectl device process launch --device <UDID> <bundle ID from Config/>`.
 - First run on a free/personal team: Richard must trust the developer in
   Settings → General → VPN & Device Management. Give him numbered steps (house rule 3).

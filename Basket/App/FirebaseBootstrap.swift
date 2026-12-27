@@ -38,7 +38,7 @@ enum FirebaseBootstrap {
                                       gcmSenderID: "123456789000")
         options.projectID = "demo-basket"
         options.apiKey = "AIzaSyDEMO_emulator_only_not_a_real_key"
-        options.bundleID = Bundle.main.bundleIdentifier ?? "com.richardgiannetti.basket"
+        options.bundleID = AppIdentity.bundleID
         FirebaseApp.configure(options: options)
 
         let host = "127.0.0.1"

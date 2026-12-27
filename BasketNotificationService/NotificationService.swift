@@ -21,7 +21,7 @@ final class NotificationService: UNNotificationServiceExtension {
                 break
             }
             WidgetCenter.shared.reloadAllTimelines()
-            Logger(subsystem: "com.richardgiannetti.basket", category: "push")
+            Logger(subsystem: AppIdentity.bundleID, category: "push")
                 .info("Widget snapshot updated from push: \(action, privacy: .public)")
         }
         contentHandler(request.content)

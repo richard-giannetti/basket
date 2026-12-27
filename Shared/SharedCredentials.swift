@@ -11,14 +11,14 @@ struct SharedCredentials: Codable, Sendable {
     /// "127.0.0.1" when the simulator app talks to the local emulators; nil for the real project.
     var emulatorHost: String?
 
-    private static let service = "com.richardgiannetti.basket.shared"
+    private static let service = "\(AppIdentity.bundleID).shared"
     private static let account = "firebase-user"
 
-    /// "<TeamID>.com.richardgiannetti.basket.shared", discovered from the Keychain's default group.
+    /// "<TeamID>.<bundle ID>.shared", discovered from the Keychain's default group.
     private static var accessGroup: String? {
         let probe: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "com.richardgiannetti.basket.probe",
+            kSecAttrService as String: "\(AppIdentity.bundleID).probe",
             kSecAttrAccount as String: "probe",
             kSecReturnAttributes as String: true,
         ]
@@ -31,8 +31,11 @@ struct SharedCredentials: Codable, Sendable {
         }
         guard status == errSecSuccess,
               let attributes = result as? [String: Any],
-              let group = attributes[kSecAttrAccessGroup as String] as? String,
-              let prefix = group.split(separator: ".").first else { return nil }
+              let group = attributes[kSecAttrAccessGroup as String] as? String else { return nil }
+        // The shared group is first in the entitlements, so it's normally the default. Simulator
+        // builds without a Team ID have no prefix, so use the name exactly as the Keychain has it.
+        if group.hasSuffix(service) { return group }
+        guard let prefix = group.split(separator: ".").first else { return nil }
         return "\(prefix).\(service)"
     }
 

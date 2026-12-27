@@ -1,17 +1,19 @@
 name: Basket
 options:
-  bundleIdPrefix: com.richardgiannetti
   deploymentTarget:
     iOS: "18.0"
   createIntermediateGroups: true
   developmentLanguage: en
   groupSortPosition: top
 
+# App name, bundle ID and team ID live here. Each person's own values go in
+# Config/Local.xcconfig (scripts/setup.sh writes it).
+configFiles:
+  Debug: Config/Basket.xcconfig
+  Release: Config/Basket.xcconfig
+
 settings:
   base:
-    # The one place the app's visible name lives (PRD decision 30 Oct 2026).
-    APP_DISPLAY_NAME: Basket
-    DEVELOPMENT_TEAM: L494C2CUKG
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
@@ -36,7 +38,7 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASKET_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_NAME: Basket
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -46,6 +48,7 @@ targets:
       path: Basket/Resources/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        BasketBundleID: $(BASKET_BUNDLE_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen:
@@ -57,7 +60,7 @@ targets:
         UIBackgroundModes: [remote-notification]
         FirebaseAppDelegateProxyEnabled: false
         CFBundleURLTypes:
-          - CFBundleURLName: com.richardgiannetti.basket
+          - CFBundleURLName: $(BASKET_BUNDLE_ID)
             CFBundleURLSchemes: [basket]
     dependencies:
       - target: BasketWidgets
@@ -81,13 +84,14 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASKET_BUNDLE_ID).widgets
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: BasketWidgets/BasketWidgets.entitlements
     info:
       path: BasketWidgets/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        BasketBundleID: $(BASKET_BUNDLE_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -101,13 +105,14 @@ targets:
       - path: Shared
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket.notificationservice
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASKET_BUNDLE_ID).notificationservice
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: BasketNotificationService/BasketNotificationService.entitlements
     info:
       path: BasketNotificationService/Info.plist
       properties:
         CFBundleDisplayName: $(APP_DISPLAY_NAME)
+        BasketBundleID: $(BASKET_BUNDLE_ID)
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
@@ -121,7 +126,7 @@ targets:
       - path: BasketTests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.richardgiannetti.basket.tests
+        PRODUCT_BUNDLE_IDENTIFIER: $(BASKET_BUNDLE_ID).tests
         GENERATE_INFOPLIST_FILE: YES
     dependencies:
       - target: Basket

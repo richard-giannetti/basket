@@ -32,7 +32,8 @@ Native iOS shared shopping list for a two-person household. Spec: `PRD.md` is an
 ## Folder layout
 
 ```
-project.yml            XcodeGen recipe — edit this, never the .xcodeproj by hand
+project.yml            XcodeGen recipe — edit this; Basket.xcodeproj is generated and not in git
+Config/                Basket.xcconfig (example values) + Local.xcconfig (your own IDs, git-ignored)
 Basket/                app target: App/, Models/, Services/, Features/<Screen>/, Resources/
 Shared/                code shared by app + extensions (intents, cache store, models)
 BasketWidgets/         widget extension (Phase 3)
@@ -52,20 +53,23 @@ docs/                  PRD sections · scripts/ helper scripts · .claude/ skill
 - Local test server for the simulator app: `scripts/emulators.sh` (run in background; Debug builds
   without `GoogleService-Info.plist` talk to it and show a "test user" sign-in button)
 - Pretend partner joins a household on the local server: `scripts/fake-partner.sh CODE [Name]`
-- Real project is `basket-app-57a1b` (`.firebaserc` default). Deploy:
-  `firebase deploy --only firestore:rules,firestore:indexes,functions --project basket-app-57a1b --non-interactive --force`
+- Save your own app name and IDs: `scripts/setup.sh` (writes `Config/Local.xcconfig`)
+- Deploy rules, indexes and functions to the real project in `Config/Local.xcconfig`: `scripts/deploy.sh`
   (Richard is logged in to the Firebase CLI). Debug builds use the real project when
   `Basket/Resources/GoogleService-Info.plist` exists; launch with `-useEmulator` for the local server.
-- Java for the emulators is at `/opt/homebrew/opt/openjdk@21/bin` — scripts add it to PATH
-  themselves; do not edit `~/.zshrc`.
+- Java for the emulators comes from Homebrew (firebase-tools 16+ needs `openjdk@25`) — scripts add it
+  to PATH themselves; do not edit `~/.zshrc`.
 
 ## Conventions
 
-- One display-name constant (`AppConfig.displayName`) so renaming the app is a one-line change.
+- The app name, bundle ID, Team ID and Firebase project come only from `Config/`; never hard-code them.
+  In Swift use `AppConfig.displayName` and `AppIdentity.bundleID`.
+- The repo is open source (MIT). Use made-up names (Sam, Alex) in examples and tests, and keep
+  `README.md` and `docs/SETUP.md` true when setup steps change.
 - All user-facing text goes through `Localizable.xcstrings` (English only for now).
 - Item IDs are generated on the client (UUID) so offline retries never duplicate.
 - Clients never write `memberIds` or `invites`; that goes through callable functions.
-- Secrets never in git: `GoogleService-Info.plist`, `.p8` keys, `.env*` are git-ignored.
+- Secrets never in git: `GoogleService-Info.plist`, `Config/Local.xcconfig`, `.p8` keys, `.env*` are git-ignored.
 - Fix all compiler warnings before calling a step done. Keep build/test output to errors only
   (use the `build-runner` subagent or the scripts) to save context.
 - Design: warm cream background `#FAEFE6`, New York serif titles, SF Pro body, per-list colour +
@@ -80,6 +84,6 @@ researcher.
 
 ## Identifiers
 
-- Bundle ID: `com.richardgiannetti.basket` (extensions add `.widgets`, `.notificationservice`)
-- App Group: `group.com.richardgiannetti.basket`
-- Apple Team ID: see `PROGRESS.md` (filled in once Richard's developer account is ready)
+All built from `BASKET_BUNDLE_ID` in `Config/`:
+- Extensions add `.widgets` and `.notificationservice`
+- App Group: `group.<bundle ID>` · Keychain group: `<TeamID>.<bundle ID>.shared`

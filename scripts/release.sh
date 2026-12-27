@@ -6,6 +6,8 @@ set -uo pipefail
 source "$(dirname "$0")/_common.sh"
 cd "$ROOT"
 [ -f Basket/Resources/GoogleService-Info.plist ] || { echo "Missing GoogleService-Info.plist"; exit 1; }
+[ -n "$(local_setting BASKET_BUNDLE_ID)" ] && [ -n "$(local_setting DEVELOPMENT_TEAM)" ] \
+  || { echo "Bundle ID or Team ID missing. Run scripts/setup.sh first."; exit 1; }
 BUILD=$(grep -E '^\s+CURRENT_PROJECT_VERSION:' project.yml | head -1 | sed -E 's/.*"([0-9]+)".*/\1/')
 NEXT=$((BUILD + 1))
 sed -i '' -E "s/(CURRENT_PROJECT_VERSION: )\"$BUILD\"/\1\"$NEXT\"/" project.yml

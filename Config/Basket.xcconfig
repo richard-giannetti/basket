@@ -1,0 +1,19 @@
+// Settings that differ for each person's copy of the app.
+//
+// Don't edit this file. Run scripts/setup.sh: it writes your own values to
+// Config/Local.xcconfig, which stays on your Mac (git ignores it).
+// The values below are enough to run the app in the simulator.
+
+// The name shown under the icon and inside the app.
+APP_DISPLAY_NAME = Basket
+
+// Your unique app ID. The extensions, App Group and Keychain group are all built from it.
+BASKET_BUNDLE_ID = com.example.basket
+
+// Your 10-character Apple Developer Team ID. Not needed for the simulator.
+DEVELOPMENT_TEAM =
+
+// Your Firebase project ID, used by scripts/deploy.sh.
+FIREBASE_PROJECT_ID =
+
+#include? "Local.xcconfig"

@@ -7,7 +7,7 @@ description: Run and write Firestore security-rules and Cloud Functions tests ag
 
 - Run everything: `scripts/firebase-test.sh` → prints failures only and `FIREBASE TESTS OK/FAILED`.
 - It uses the fake project id `demo-basket`, so nothing touches the real Firebase project and no
-  login is needed. Java comes from `/opt/homebrew/opt/openjdk@21/bin` (script sets PATH).
+  login is needed. Java comes from `/opt/homebrew/opt/openjdk@25/bin` (script sets PATH).
 - Tests live in `functions/test/` (mocha + `@firebase/rules-unit-testing` + firebase-functions-test
   or direct callable calls against the Functions emulator).
 

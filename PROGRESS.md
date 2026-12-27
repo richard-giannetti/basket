@@ -1,16 +1,20 @@
 # Basket — progress
 
-_Last updated: 30 Oct 2026_
+_Last updated: 27 Dec 2026_
 
 ## Current phase
 
-**Phase 5 — TestFlight:** Basket 1.0 (build 4) uploaded to App Store Connect as
-"Basket – Family List" (app id 6828925396), 30 Oct 2026. **Waiting for Richard:** partner accepts the
-App Store Connect invite (Admin), both added to the "Family" internal TestFlight group, build
-"Ready to Test", both install via TestFlight. Then the two-phone check (open since Phase 3).
+**Open source release:** the repo becomes a kit anyone can copy and run with their own accounts
+(MIT licence, Richard's choice, 27 Dec 2026; not going on the public App Store). Code and guides are
+written on branch `claude/nifty-wright-j65veq`. **Waiting for Richard:** test on his Mac, then merge.
+Phases 0–5 are done; the two-phone check passed (Richard, 27 Dec 2026).
 
 ## Done
 
+- Open source: README, `docs/SETUP.md`, CONTRIBUTING, SECURITY, MIT LICENSE; app name and all IDs moved
+  to `Config/` (`scripts/setup.sh`), `scripts/deploy.sh`; generated Xcode project no longer in git.
+- Delete account now asks for Apple confirmation and disconnects Sign in with Apple; if Apple fails,
+  the person can still delete. **Written without Xcode: not yet compiled or run.**
 - Phase 5: `scripts/release.sh` (bumps build number, archives, uploads; `--archive-only` to test);
   `scripts/ExportOptions.plist`; version 1.0; every target pinned to iPhone-only (upload failed
   first because extensions defaulted to iPhone+iPad). Phase 4 tagged `phase-4-done`.
@@ -38,21 +42,21 @@ App Store Connect invite (Admin), both added to the "Family" internal TestFlight
 
 ## Waiting on Richard
 
-1. Partner accepts invite → add them to the Family TestFlight group → both install via TestFlight.
-2. Tell Claude when ready for the two-phone check.
+1. On the Mac, once: `scripts/setup.sh Basket com.richardgiannetti.basket L494C2CUKG basket-app-57a1b`
+2. Create the Sign in with Apple key and add it to Firebase (`docs/SETUP.md` step 5, "Account deletion").
+3. Test the build, then say OK to merge to `main`.
 
 ## Next steps
 
-1. Two-phone check on TestFlight builds: join with code, adds/buys notify the other phone
-   (aim 20/20), never yourself, grouping, long-press actions, widget updates from a push.
-2. Tag `phase-3-done` and `phase-5-done`. TestFlight builds expire after 90 days: re-run
-   `scripts/release.sh` before ~28 Jan 2027.
+1. On the Mac: `scripts/build.sh`, `scripts/test.sh`, then delete a test account on a real iPhone.
+2. Merge to `main`; turn on private vulnerability reporting; add GitHub topics and screenshots.
+3. Tag `phase-3-done` and `phase-5-done`. Upload a new TestFlight build with `scripts/release.sh`
+   **before ~28 Jan 2027**, when build 4 expires.
+4. GitHub release 1.0; draft an announcement if Richard wants one.
 
 ## Known gaps / decisions
 
 - Long-press notification actions couldn't be driven from automation; Richard tests them by hand.
-- Delete account doesn't yet revoke the Sign in with Apple token (App Store rule 5.1.1(v)); it needs
-  Apple key setup in Firebase → Authentication → Apple. Not required for TestFlight-only v1.
 - Widget writes use Firestore's REST API (the full Firebase SDK is too heavy for widgets); the
   sign-in is shared through a Keychain access group, the list snapshot through the App Group.
 - Not yet: "always restock" toggle; adding/renaming categories; US-28 learned intervals; US-14
@@ -60,13 +64,5 @@ App Store Connect invite (Admin), both added to the "Family" internal TestFlight
 - Simulator-only helpers: test sign-in, "Test: bring back now", `-boughtBarSeconds 60`,
   `scripts/fake-partner.sh`, `build/push-*.apns` with `xcrun simctl push`.
 
-## Identifiers
-
-- Bundle IDs `com.richardgiannetti.basket` (+ `.widgets`, `.notificationservice`)
-- App Group `group.com.richardgiannetti.basket` · Keychain group `<TeamID>.com.richardgiannetti.basket.shared`
-- Apple Team ID: `L494C2CUKG` (paid — confirmed by device signing) · Firebase project `basket-app-57a1b`
-  (Blaze, Firestore in europe-west1 — recreated there 30 Oct after it was first made in nam5)
-- Test iPhone is registered; find its ID with `xcrun devicectl list devices`
-- Install on iPhone: build with `-destination 'id=<UDID>' -allowProvisioningUpdates` (run in a
-  Terminal tab the first time so macOS can ask for keychain access), then
-  `xcrun devicectl device install app --device <UDID> build/DerivedData/Build/Products/Debug-iphoneos/Basket.app`
+- Find the test iPhone's ID with `xcrun devicectl list devices`; install steps are in the
+  `ios-build-run` skill.

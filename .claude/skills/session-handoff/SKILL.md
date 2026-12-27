@@ -11,6 +11,5 @@ description: Update PROGRESS.md and commit so the next session can pick up cold.
    - **Waiting on Richard** — exactly what he needs to do, if anything.
    - **Next steps** — the next 3–5 concrete tasks.
    - **Known gaps / decisions** — anything deferred or chosen differently from the PRD, and why.
-   - **Identifiers** — bundle ID, Team ID, Firebase project id (no secrets).
 2. `git add -A && git commit` with a clear message.
 3. Tell Richard in 1–2 plain sentences where things stand.

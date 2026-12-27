@@ -62,7 +62,7 @@ struct MarkBoughtIntent: AppIntent {
         do {
             try await FirestoreREST.markBought(householdId: householdId, listId: listId, itemId: itemId)
         } catch {
-            Logger(subsystem: "com.richardgiannetti.basket", category: "widget")
+            Logger(subsystem: AppIdentity.bundleID, category: "widget")
                 .error("Mark bought failed, queued: \(String(describing: error), privacy: .public)")
             PendingWrites.add(.init(householdId: householdId, listId: listId, itemId: itemId))
         }
