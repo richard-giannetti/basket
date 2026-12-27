@@ -5,8 +5,9 @@ _Last updated: 27 Dec 2026_
 ## Current phase
 
 **Open source release:** the repo becomes a kit anyone can copy and run with their own accounts
-(MIT licence, Richard's choice, 27 Dec 2026; not going on the public App Store). Code and guides are
-written on branch `claude/nifty-wright-j65veq`. **Waiting for Richard:** test on his Mac, then merge.
+(MIT licence, Richard's choice, 27 Dec 2026; not going on the public App Store). Merged
+to `main` 27 Dec 2026 after Richard's build and tests passed. **Waiting for Richard:** Apple key and
+the account deletion test, then release 1.0.
 Phases 0–5 are done; the two-phone check passed (Richard, 27 Dec 2026).
 
 ## Done
@@ -14,7 +15,8 @@ Phases 0–5 are done; the two-phone check passed (Richard, 27 Dec 2026).
 - Open source: README, `docs/SETUP.md`, CONTRIBUTING, SECURITY, MIT LICENSE; app name and all IDs moved
   to `Config/` (`scripts/setup.sh`), `scripts/deploy.sh`; generated Xcode project no longer in git.
 - Delete account now asks for Apple confirmation and disconnects Sign in with Apple; if Apple fails,
-  the person can still delete. **Written without Xcode: not yet compiled or run.**
+  the person can still delete. Builds and
+  tests pass; **the Apple step is not yet tested on a real iPhone.**
 - Phase 5: `scripts/release.sh` (bumps build number, archives, uploads; `--archive-only` to test);
   `scripts/ExportOptions.plist`; version 1.0; every target pinned to iPhone-only (upload failed
   first because extensions defaulted to iPhone+iPad). Phase 4 tagged `phase-4-done`.
@@ -42,17 +44,15 @@ Phases 0–5 are done; the two-phone check passed (Richard, 27 Dec 2026).
 
 ## Waiting on Richard
 
-1. On the Mac, once: `scripts/setup.sh Basket com.richardgiannetti.basket L494C2CUKG basket-app-57a1b`
-2. Create the Sign in with Apple key and add it to Firebase (`docs/SETUP.md` step 5, "Account deletion").
-3. Test the build, then say OK to merge to `main`.
+1. Create the Sign in with Apple key and add it to Firebase (`docs/SETUP.md` step 5, "Account deletion").
+2. Delete a spare account on a real iPhone (not his or his partner's everyday account).
+3. Take 2–3 simulator screenshots with made-up names for the README.
 
 ## Next steps
 
-1. On the Mac: `scripts/build.sh`, `scripts/test.sh`, then delete a test account on a real iPhone.
-2. Merge to `main`; turn on private vulnerability reporting; add GitHub topics and screenshots.
-3. Tag `phase-3-done` and `phase-5-done`. Upload a new TestFlight build with `scripts/release.sh`
-   **before ~28 Jan 2027**, when build 4 expires.
-4. GitHub release 1.0; draft an announcement if Richard wants one.
+1. Publish the draft GitHub release 1.0 once the deletion test passes.
+2. Upload a new TestFlight build with `scripts/release.sh` **before ~28 Jan 2027**, when build 4 expires.
+3. Draft an announcement if Richard wants one.
 
 ## Known gaps / decisions
 
