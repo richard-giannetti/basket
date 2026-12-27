@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Privacy policy and help, shown inside the app (TestFlight-only v1 needs no public web page).
 /// The same text is kept in site/ for publishing if the app ever goes to the App Store.
+/// Running your own copy? Check this still describes what you do, especially where data is stored.
 struct InfoPage: View {
     struct Section: Identifiable {
         let title: LocalizedStringKey
@@ -46,7 +47,7 @@ struct InfoPage: View {
         intro: "**In short:** Basket stores only what it needs to share your lists with the other person in your household. No ads, no analytics, no tracking, and nothing is sold or shared.",
         sections: [
             .init(title: "What Basket stores",
-                  body: "• Your name as you typed it, so your partner sees “Ana bought Milk”.\n• A user ID from Sign in with Apple. Basket never uses your email address.\n• Your household and lists: names, items, quantities, notes, who added or bought something and when, and restock reminders.\n• A notification token for each of your devices."),
+                  body: "• Your name as you typed it, so your partner sees “Sam bought Milk”.\n• A user ID from Sign in with Apple. Basket never uses your email address.\n• Your household and lists: names, items, quantities, notes, who added or bought something and when, and restock reminders.\n• A notification token for each of your devices."),
             .init(title: "Where it is stored",
                   body: "With Google Firebase in the European Union (Belgium). Notifications are delivered through Apple Push Notification service."),
             .init(title: "Who can see it",
@@ -54,7 +55,7 @@ struct InfoPage: View {
             .init(title: "What Basket does not do",
                   body: "No advertising, analytics or tracking tools. No access to your contacts, photos or location. Your data is never sold or shared."),
             .init(title: "Deleting your data",
-                  body: "Settings → Delete account removes your name, sign-in and device tokens straight away. If you were the last person in the household, the household and all its lists are deleted too; otherwise your partner keeps the shared lists."),
+                  body: "Settings → Delete account asks you to confirm with Apple, then removes your name, sign-in and device tokens straight away and disconnects Sign in with Apple. If you were the last person in the household, the household and all its lists are deleted too; otherwise your partner keeps the shared lists."),
         ])
 
     static let help = InfoPage(

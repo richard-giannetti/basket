@@ -1,3 +1,5 @@
+import AuthenticationServices
+import OSLog
 import SwiftUI
 
 /// Settings (US-9): household, notification toggles, test notification, sign out, version.
@@ -6,8 +8,10 @@ struct SettingsView: View {
     @Environment(NotificationManager.self) private var notifications
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @Environment(\.authorizationController) private var authorizationController
     @State private var confirmSignOut = false
     @State private var confirmDelete = false
+    @State private var confirmDeleteWithoutApple = false
     @State private var deleting = false
     @State private var deleteError: String?
     @State private var testMessage: String?
@@ -109,9 +113,15 @@ struct SettingsView: View {
             }
             .alert("Delete your account?", isPresented: $confirmDelete) {
                 Button("Cancel", role: .cancel) {}
-                Button("Delete", role: .destructive, action: deleteAccount)
+                Button("Delete", role: .destructive) { deleteAccount(disconnectApple: AppleSignIn.isAppleUser) }
             } message: {
                 Text(deleteMessage)
+            }
+            .alert("Couldn’t disconnect from Apple", isPresented: $confirmDeleteWithoutApple) {
+                Button("Cancel", role: .cancel) {}
+                Button("Delete anyway", role: .destructive) { deleteAccount(disconnectApple: false) }
+            } message: {
+                Text("You can still delete your account. Afterwards, remove \(AppConfig.displayName) yourself in iPhone Settings → your name → Sign in with Apple.")
             }
             .task { await notifications.refreshStatus() }
         }
@@ -124,11 +134,25 @@ struct SettingsView: View {
         return String(localized: "Your name, sign-in, household and all lists are deleted. This can’t be undone.")
     }
 
-    private func deleteAccount() {
+    /// Apple first, while still signed in; then the server deletes the data. Cancelling Apple's sheet
+    /// deletes nothing. If Apple fails for another reason, the person can still choose to delete.
+    private func deleteAccount(disconnectApple: Bool) {
         deleting = true
         deleteError = nil
         Task {
             defer { deleting = false }
+            if disconnectApple {
+                do {
+                    try await AppleSignIn.disconnect(using: authorizationController)
+                } catch let error as ASAuthorizationError where error.code == .canceled {
+                    return
+                } catch {
+                    Logger(subsystem: AppIdentity.bundleID, category: "account")
+                        .error("Apple disconnect failed: \(String(describing: error), privacy: .public)")
+                    confirmDeleteWithoutApple = true
+                    return
+                }
+            }
             do {
                 try await session.deleteAccount()
                 dismiss()
