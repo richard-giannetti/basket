@@ -13,6 +13,16 @@ When one of you adds or buys something, the other's phone says so: "Sam bought M
 There is no public download. You build your own copy, with your own database, so your lists stay
 with you.
 
+## Why I made this
+
+Our shopping lists lived in chat messages, notes and our heads. Things got bought twice, or not at
+all, because each of us assumed the other had done it.
+
+I wanted one live list on both phones, and a message the moment something was bought, by name. There
+are good shared list apps already, but I wanted one with no ads or subscription that we fully control.
+
+It works for us, so I'm sharing it for anyone who'd like the same for their home.
+
 ## What you need
 
 | | Try it in the simulator | Use it on your iPhones |
