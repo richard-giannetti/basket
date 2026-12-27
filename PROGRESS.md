@@ -44,13 +44,15 @@ Phases 0–5 are done; the two-phone check passed (Richard, 27 Dec 2026).
 
 ## Waiting on Richard
 
+0. On GitHub: turn on private vulnerability reporting (SECURITY.md relies on it) and add topics. Cloud
+   sessions can't change repo settings or create releases.
 1. Create the Sign in with Apple key and add it to Firebase (`docs/SETUP.md` step 5, "Account deletion").
 2. Delete a spare account on a real iPhone (not his or his partner's everyday account).
 3. Take 2–3 simulator screenshots with made-up names for the README.
 
 ## Next steps
 
-1. Publish the draft GitHub release 1.0 once the deletion test passes.
+1. Richard creates GitHub release `v1.0` (Claude supplies the text) once the deletion test passes.
 2. Upload a new TestFlight build with `scripts/release.sh` **before ~28 Jan 2027**, when build 4 expires.
 3. Draft an announcement if Richard wants one.
 
