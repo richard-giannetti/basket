@@ -44,7 +44,7 @@ Phases 0–5 are done; the two-phone check passed (Richard, 27 Dec 2026).
 
 ## Waiting on Richard
 
-0. On GitHub: turn on private vulnerability reporting (SECURITY.md relies on it) and add topics. Cloud
+0. On GitHub: turn on private vulnerability reporting (SECURITY.md relies on it). Cloud
    sessions can't change repo settings or create releases.
 1. Create the Sign in with Apple key and add it to Firebase (`docs/SETUP.md` step 5, "Account deletion").
 2. Delete a spare account on a real iPhone (not his or his partner's everyday account).
