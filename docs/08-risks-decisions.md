@@ -28,4 +28,4 @@ The biggest risk is not code but maintenance: certificates, yearly fees, iOS upd
 - [x] **Languages:** English only for v1. Still put every user-facing string in a String Catalog (Localizable.xcstrings) so Spanish can be added later without rework.
 - [x] **Household size:** exactly 2 members (owner + partner), enforced in the security rules and the join flow. Keep `memberIds` as an array so the limit can be raised later.
 - [x] **Distribution:** TestFlight internal testing only. No App Store review in v1, so Stage 5.2 and the App Store listing assets are deferred (Won't for now).
-- [x] **Notifications:** on by default for both adds and buys. **Grouping moves from Should to Must:** several changes within 60 s become one message (e.g. "Ana added 3 items to Supermarket"). Each person can turn adds and buys off separately in Settings.
+- [x] **Notifications:** on by default for both adds and buys. **Grouping moves from Should to Must:** several changes within 60 s become one message (e.g. "Sam added 3 items to Supermarket"). Each person can turn adds and buys off separately in Settings.

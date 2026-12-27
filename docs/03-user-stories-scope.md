@@ -12,8 +12,8 @@ Two users, symmetrical permissions: whoever creates the household is the owner; 
 | US-4 | create, rename, reorder, delete lists | Changes appear on the partner's phone in < 2 s. Delete asks for confirmation and removes items too. |
 | US-5 | add an item fast | Text field stays focused after adding so I can type several items in a row; optional quantity/note. Duplicate name in the same list (case-insensitive, not bought) shows "Already on list" and does not add. |
 | US-6 | mark an item bought | One tap toggles bought; bought items move to a collapsed "Bought" section with who bought it and when. Undo available for 5 s. |
-| US-7 | be notified when my partner buys or adds | Within 10 s, I get a push like "Ana bought Milk (Supermarket)" or "Ana added Eggs". I never get notified about my own actions. |
-| US-8 | avoid notification spam | Multiple events from the same person on the same list within 60 s are grouped into one notification ("Ana bought 5 items"). |
+| US-7 | be notified when my partner buys or adds | Within 10 s, I get a push like "Sam bought Milk (Supermarket)" or "Sam added Eggs". I never get notified about my own actions. |
+| US-8 | avoid notification spam | Multiple events from the same person on the same list within 60 s are grouped into one notification ("Sam bought 5 items"). |
 | US-9 | control notifications | Settings toggles: notify on adds, notify on buys, per list mute. |
 | US-10 | use it with no signal | I can add/tick items offline; they sync automatically on reconnect, with no duplicate items. |
 | US-11 | clear bought items | "Clear bought" removes all bought items from a list after confirmation. |

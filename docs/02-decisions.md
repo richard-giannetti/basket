@@ -1,6 +1,6 @@
 # 2. Key decisions and assumptions
 
-The decisive requirement is reliable, visible push notifications with item names ("Ana bought Milk"). That rules out the simplest Apple-only backend and points to Firebase.
+The decisive requirement is reliable, visible push notifications with item names ("Sam bought Milk"). That rules out the simplest Apple-only backend and points to Firebase.
 
 | Decision | Choice | Why | Rejected alternative |
 | --- | --- | --- | --- |

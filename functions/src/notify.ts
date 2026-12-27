@@ -93,7 +93,7 @@ export function detectEvent(
   return null;
 }
 
-/** "Ana added Eggs" · "Ana bought 5 items" · "Ana added 2 and bought 3 items". */
+/** "Sam added Eggs" · "Sam bought 5 items" · "Sam added 2 and bought 3 items". */
 export function composeBody(actorName: string, events: ItemEvent[]): string {
   const added = events.filter((e) => e.type === "added");
   const bought = events.filter((e) => e.type === "bought");

@@ -44,14 +44,14 @@ The app should be usable without opening it most of the time: the list lives on 
 
 | Surface | What it does | Priority |
 | --- | --- | --- |
-| Actionable notifications | Long-press a "Ana added Eggs" alert → **Mark bought** or **Open list**; a "bought" alert offers **Undo**; reply-style **Add item** text field from any notification | Must |
+| Actionable notifications | Long-press a "Sam added Eggs" alert → **Mark bought** or **Open list**; a "bought" alert offers **Undo**; reply-style **Add item** text field from any notification | Must |
 | Home-screen widget (small/medium/large) | Small: one list's unbought count. Medium/large: the top 4–8 items with tap-to-tick circles (interactive widget) and a "+" that opens quick add. User picks which list per widget | Must |
 | Lock-screen widget | Unbought count for a chosen list; tap opens it | Should |
 | Control Center / Action button control | "Quick add" control opens a single text field to add an item to the default list | Should |
 | Siri and Shortcuts | "Add milk to Groceries in Basket", "What's on my shopping list?"; usable in Shortcuts automations | Should |
 | Time-based reminders | Per list: "Remind me Saturday 10:00 if items are on Groceries" (local notification, skipped if list is empty) | Should |
 | Location-based reminders | Per list, optional: "Remind me when I'm near Mercadona" (geofence on a saved place, max \~5 places, fires only if list has unbought items) | Could |
-| Live Activity "I'm shopping" | Tap **Start shopping** → lock screen and Dynamic Island show items left, tick from there; partner gets "Ana is shopping at Groceries" so they can add last-minute items | Could |
+| Live Activity "I'm shopping" | Tap **Start shopping** → lock screen and Dynamic Island show items left, tick from there; partner gets "Sam is shopping at Groceries" so they can add last-minute items | Could |
 | StandBy and Focus | Widgets render well in StandBy; Focus filter shows only chosen lists | Could |
 
 **Rules that keep widgets fresh and trustworthy:**

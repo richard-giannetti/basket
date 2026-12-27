@@ -34,45 +34,45 @@ beforeEach(async () => {
   deadTokens = [];
   await db.recursiveDelete(db.doc("households/h1"));
   await db.recursiveDelete(db.collection("users"));
-  await db.doc("households/h1").set({ memberIds: ["ana", "rich"], memberNames: { ana: "Ana", rich: "Richard" } });
+  await db.doc("households/h1").set({ memberIds: ["sam", "alex"], memberNames: { sam: "Sam", alex: "Alex" } });
   await db.doc("households/h1/lists/l1").set({ name: "Supermarket" });
-  await db.doc("users/ana").set({ displayName: "Ana", fcmTokens: ["ana-phone"] });
-  await db.doc("users/rich").set({ displayName: "Richard", fcmTokens: ["rich-phone", "rich-ipad"] });
+  await db.doc("users/sam").set({ displayName: "Sam", fcmTokens: ["sam-phone"] });
+  await db.doc("users/alex").set({ displayName: "Alex", fcmTokens: ["alex-phone", "alex-ipad"] });
 });
 
 describe("detectEvent", () => {
   it("spots adds and false→true buys only", () => {
-    assert.equal(detectEvent(undefined, { name: "Milk", isBought: false, addedBy: "ana" }, "i")?.event.type, "added");
-    assert.equal(detectEvent({ isBought: false }, { name: "Milk", isBought: true, boughtBy: "ana" }, "i")?.actor, "ana");
+    assert.equal(detectEvent(undefined, { name: "Milk", isBought: false, addedBy: "sam" }, "i")?.event.type, "added");
+    assert.equal(detectEvent({ isBought: false }, { name: "Milk", isBought: true, boughtBy: "sam" }, "i")?.actor, "sam");
     assert.equal(detectEvent({ isBought: true }, { name: "Milk", isBought: false }, "i"), null, "un-buying");
     assert.equal(detectEvent({ isBought: false, name: "Milk" }, { name: "Milk 2", isBought: false }, "i"), null, "edit");
     assert.equal(detectEvent({ isBought: false }, undefined, "i"), null, "delete");
-    assert.equal(detectEvent({ isBought: true }, { name: "Milk", isBought: true, boughtBy: "ana" }, "i"), null, "already bought");
+    assert.equal(detectEvent({ isBought: true }, { name: "Milk", isBought: true, boughtBy: "sam" }, "i"), null, "already bought");
   });
 });
 
 describe("composeBody", () => {
   it("reads naturally", () => {
-    assert.equal(composeBody("Ana", [added("Eggs")]), "Ana added Eggs");
-    assert.equal(composeBody("Ana", [bought("Milk"), bought("Eggs")]), "Ana bought 2 items");
-    assert.equal(composeBody("Ana", [added("Milk"), bought("Eggs"), bought("Jam")]), "Ana added 1 and bought 2 items");
+    assert.equal(composeBody("Sam", [added("Eggs")]), "Sam added Eggs");
+    assert.equal(composeBody("Sam", [bought("Milk"), bought("Eggs")]), "Sam bought 2 items");
+    assert.equal(composeBody("Sam", [added("Milk"), bought("Eggs"), bought("Jam")]), "Sam added 1 and bought 2 items");
   });
 });
 
 describe("handleItemEvent + flushWindows", () => {
   it("notifies the partner on every device, never the actor", async () => {
-    await handleItemEvent(db, sender, "h1", "l1", "ana", bought("Milk"), t0);
-    assert.deepEqual(sent.map((p) => p.token).sort(), ["rich-ipad", "rich-phone"]);
+    await handleItemEvent(db, sender, "h1", "l1", "sam", bought("Milk"), t0);
+    assert.deepEqual(sent.map((p) => p.token).sort(), ["alex-ipad", "alex-phone"]);
     const msg = sent[0].message as { notification: { title: string; body: string }; apns: { payload: { aps: Record<string, unknown> } } };
     assert.equal(msg.notification.title, "Supermarket");
-    assert.equal(msg.notification.body, "Ana bought Milk");
+    assert.equal(msg.notification.body, "Sam bought Milk");
     assert.equal(msg.apns.payload.aps["thread-id"], "l1");
     assert.equal(msg.apns.payload.aps.category, "ITEM_BOUGHT");
   });
 
   it("groups a burst into one summary after 60 s", async () => {
     for (const [i, name] of ["Milk", "Eggs", "Jam", "Rice", "Oil"].entries()) {
-      await handleItemEvent(db, sender, "h1", "l1", "ana", bought(name), at(i * 5));
+      await handleItemEvent(db, sender, "h1", "l1", "sam", bought(name), at(i * 5));
     }
     assert.equal(sent.length, 2, "only the first event goes out immediately (2 devices)");
     await flushWindows(db, sender, at(30));
@@ -80,46 +80,46 @@ describe("handleItemEvent + flushWindows", () => {
     await flushWindows(db, sender, at(61));
     assert.equal(sent.length, 4);
     const body = (sent[3].message as { notification: { body: string } }).notification.body;
-    assert.equal(body, "Ana bought 5 items");
+    assert.equal(body, "Sam bought 5 items");
     const collapse = (m: OutgoingPush) => (m.message as { apns: { headers: Record<string, string> } }).apns.headers["apns-collapse-id"];
     assert.equal(collapse(sent[3]), collapse(sent[0]), "summary replaces the first alert");
   });
 
   it("added then bought within seconds ends as 'bought'", async () => {
-    await handleItemEvent(db, sender, "h1", "l1", "ana", added("Milk"), t0);
-    await handleItemEvent(db, sender, "h1", "l1", "ana", bought("Milk"), at(3));
+    await handleItemEvent(db, sender, "h1", "l1", "sam", added("Milk"), t0);
+    await handleItemEvent(db, sender, "h1", "l1", "sam", bought("Milk"), at(3));
     await flushWindows(db, sender, at(61));
     const last = sent[sent.length - 1].message as { notification: { body: string } };
-    assert.equal(last.notification.body, "Ana bought Milk");
+    assert.equal(last.notification.body, "Sam bought Milk");
   });
 
   it("a single event sends nothing extra when the window closes", async () => {
-    await handleItemEvent(db, sender, "h1", "l1", "ana", added("Milk"), t0);
+    await handleItemEvent(db, sender, "h1", "l1", "sam", added("Milk"), t0);
     await flushWindows(db, sender, at(61));
     assert.equal(sent.length, 2);
   });
 
   it("starts a new window after 60 s", async () => {
-    await handleItemEvent(db, sender, "h1", "l1", "ana", added("Milk"), t0);
-    await handleItemEvent(db, sender, "h1", "l1", "ana", added("Eggs"), at(70));
+    await handleItemEvent(db, sender, "h1", "l1", "sam", added("Milk"), t0);
+    await handleItemEvent(db, sender, "h1", "l1", "sam", added("Eggs"), at(70));
     assert.equal(sent.length, 4);
   });
 
   it("respects the add/buy toggles and muted lists", async () => {
-    await db.doc("users/rich").update({ notifyOnAdd: false });
-    await handleItemEvent(db, sender, "h1", "l1", "ana", added("Milk"), t0);
+    await db.doc("users/alex").update({ notifyOnAdd: false });
+    await handleItemEvent(db, sender, "h1", "l1", "sam", added("Milk"), t0);
     assert.equal(sent.length, 0);
-    await handleItemEvent(db, sender, "h1", "l1", "ana", bought("Eggs"), at(120));
+    await handleItemEvent(db, sender, "h1", "l1", "sam", bought("Eggs"), at(120));
     assert.equal(sent.length, 2);
-    await db.doc("users/rich").update({ mutedListIds: ["l1"] });
-    await handleItemEvent(db, sender, "h1", "l1", "ana", bought("Jam"), at(240));
+    await db.doc("users/alex").update({ mutedListIds: ["l1"] });
+    await handleItemEvent(db, sender, "h1", "l1", "sam", bought("Jam"), at(240));
     assert.equal(sent.length, 2);
   });
 
   it("removes tokens FCM reports as dead", async () => {
-    deadTokens = ["rich-ipad"];
-    await handleItemEvent(db, sender, "h1", "l1", "ana", added("Milk"), t0);
-    assert.deepEqual((await db.doc("users/rich").get()).get("fcmTokens"), ["rich-phone"]);
+    deadTokens = ["alex-ipad"];
+    await handleItemEvent(db, sender, "h1", "l1", "sam", added("Milk"), t0);
+    assert.deepEqual((await db.doc("users/alex").get()).get("fcmTokens"), ["alex-phone"]);
   });
 });
 
@@ -130,7 +130,7 @@ describe("sendRestockNotices", () => {
       { householdId: "h1", listId: "l1", itemName: "Formula" },
     ];
     await sendRestockNotices(db, sender, back, t0);
-    assert.equal(sent.length, 3, "Ana's phone + Richard's two devices");
+    assert.equal(sent.length, 3, "Sam's phone + Alex's two devices");
     assert.match((sent[0].message as { notification: { body: string } }).notification.body, /2 things are back on Supermarket: Nappies, Formula/);
     await sendRestockNotices(db, sender, back, at(3600));
     assert.equal(sent.length, 3, "not again the same day");

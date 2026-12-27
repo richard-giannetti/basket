@@ -2,13 +2,13 @@
 
 SwiftUI app talks directly to Firestore; one Cloud Function turns item changes into pushes via Firebase Cloud Messaging (FCM), which hands them to Apple Push Notification service (APNs).
 
-**Event flow for "Ana bought Milk":**
+**Event flow for "Sam bought Milk":**
 
-1. Ana taps the circle → app writes `isBought: true, boughtBy, boughtAt` to Firestore (instant locally, synced when online).
+1. Sam taps the circle → app writes `isBought: true, boughtBy, boughtAt` to Firestore (instant locally, synced when online).
 2. Your phone's live listener updates the list on screen.
 3. Firestore trigger `onItemWritten` fires in Cloud Functions.
-4. Function reads household members, filters out Ana and anyone with notifications off, sends via FCM.
-5. FCM → APNs → your lock screen: "Supermarket — Ana bought Milk".
+4. Function reads household members, filters out Sam and anyone with notifications off, sends via FCM.
+5. FCM → APNs → your lock screen: "Supermarket — Sam bought Milk".
 
 ### Stack
 

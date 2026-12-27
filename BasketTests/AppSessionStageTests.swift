@@ -2,7 +2,7 @@ import Testing
 @testable import Basket
 
 struct AppSessionStageTests {
-    private let user = AppUser(displayName: "Ana", householdId: "h1")
+    private let user = AppUser(displayName: "Sam", householdId: "h1")
     private let household = Household(id: "h1", name: "Home", ownerId: "u1", memberIds: ["u1"])
 
     private func stage(configured: Bool = true, uid: String? = "u1", userLoaded: Bool = true,
@@ -30,7 +30,7 @@ struct AppSessionStageTests {
     }
 
     @Test func asksForHousehold() {
-        #expect(stage(user: AppUser(displayName: "Ana"), household: nil) == .needsHousehold)
+        #expect(stage(user: AppUser(displayName: "Sam"), household: nil) == .needsHousehold)
     }
 
     @Test func waitsForHouseholdDoc() {

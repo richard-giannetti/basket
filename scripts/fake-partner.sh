@@ -3,7 +3,7 @@
 # the household with CODE. Usage: scripts/fake-partner.sh ABC234 [Name]
 # Only talks to the local emulators (127.0.0.1), never to a real Firebase project.
 set -euo pipefail
-CODE="${1:?usage: fake-partner.sh CODE [Name]}"; NAME="${2:-Ana}"
+CODE="${1:?usage: fake-partner.sh CODE [Name]}"; NAME="${2:-Sam}"
 A=http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1
 R=$(curl -s -X POST "$A/accounts:signUp?key=demo" -H 'Content-Type: application/json' -d '{"returnSecureToken":true}')
 T=$(echo "$R" | python3 -c 'import json,sys;print(json.load(sys.stdin)["idToken"])')

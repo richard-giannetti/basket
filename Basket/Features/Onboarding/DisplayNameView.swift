@@ -15,7 +15,7 @@ struct DisplayNameView: View {
             Text("What should we call you?")
                 .font(Theme.titleFont(.title))
                 .foregroundStyle(Theme.textPrimary)
-            Text("Your partner sees this name, like “Ana bought Milk”.")
+            Text("Your partner sees this name, like “Sam bought Milk”.")
                 .font(.body)
                 .foregroundStyle(Theme.textPrimary.opacity(0.6))
 
