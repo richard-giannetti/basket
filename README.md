@@ -21,6 +21,9 @@ all, because each of us assumed the other had done it.
 I wanted one live list on both phones, and a message the moment something was bought, by name. There
 are good shared list apps already, but I wanted one with no ads or subscription that we fully control.
 
+I built it with [Claude Code](https://claude.com/claude-code). The spec, plan and working notes are all in
+this repository, if you're curious how that went.
+
 It works for us, so I'm sharing it for anyone who'd like the same for their home.
 
 ## What you need
